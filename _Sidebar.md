@@ -3,6 +3,7 @@
 - [[Notes]]
 - [[Protocols]]
     - [Game Server Protocol Overview](https://github.com/themeldingwars/Documentation/wiki/Game-Server-Protocol-Overview)
+    - [Matrix Connection Test Step Through](https://github.com/themeldingwars/Documentation/wiki/Matrix-Connection-Test)
 - [[Tools]]
     - [Audio](https://github.com/themeldingwars/Documentation/wiki/Tools#audio)
     - [Gameplay](https://github.com/themeldingwars/Documentation/wiki/Tools#gameplay)
