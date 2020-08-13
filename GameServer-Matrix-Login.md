@@ -1,5 +1,6 @@
 	[MessageID(17)]
 	struct Login {
+		MatrixPacket BaseHeader;
 		byte Unk1;
 		ushort ClientVersion;
 		byte[3] Unk2;
