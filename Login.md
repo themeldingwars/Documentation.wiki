@@ -1,3 +1,4 @@
+	[MessageID(17)]
 	struct LoginPacket {
 		public byte Unk1;
 		public ushort ClientVersion;
