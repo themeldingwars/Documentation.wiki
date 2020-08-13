@@ -8,7 +8,12 @@
 * [[ABRT|MatrixServer/ABRT]]
 
 ## GameServer - Control
-* [[Login|GameServer/Control/Login]]
+* [[CloseConnection|GameServer/Control/CloseConnection]]
+* [[MatrixAck|GameServer/Control/MatrixAck]]
+* [[ReliableGSSAck|GameServer/Control/ReliableGSSAck]]
+* [[TimeSyncRequest|GameServer/Control/TimeSyncRequest]]
+* [[TimeSyncResponse|GameServer/Control/TimeSyncResponse]]
+* [[MTUProbe|GameServer/Control/MTUProbe]]
 
 ## GameServer - Matrix
 * [[Login|GameServer/Matrix/Login]]
