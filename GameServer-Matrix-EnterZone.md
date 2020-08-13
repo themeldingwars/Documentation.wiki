@@ -1,5 +1,6 @@
 	[MessageID(37)]
 	struct EnterZone {
+		MatrixPacket BaseHeader;
 		ulong InstanceId;
 		uint ZoneId;
 		ulong ZoneTimestamp;
