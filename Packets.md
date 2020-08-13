@@ -15,7 +15,15 @@
 * [[HUGG|MatrixServer/HUGG]]
 * [[ABRT|MatrixServer/ABRT]]
 
-## GameServer - Control
+## GameServer
+	struct GamePacketHeader {
+		uint SocketID;
+		byte Channel;	// 2 bits
+		byte ResendCount;	// 2 bits
+		bool IsSplit;	// 1 bit
+		ushort Length;	// 11 bits
+	}
+### GameServer - Control
 * [[CloseConnection|GameServer/Control/CloseConnection]]
 * [[MatrixAck|GameServer/Control/MatrixAck]]
 * [[ReliableGSSAck|GameServer/Control/ReliableGSSAck]]
@@ -23,8 +31,8 @@
 * [[TimeSyncResponse|GameServer/Control/TimeSyncResponse]]
 * [[MTUProbe|GameServer/Control/MTUProbe]]
 
-## GameServer - Matrix
+### GameServer - Matrix
 * [[Login|GameServer/Matrix/Login]]
 
-## GameServer - GSS
+### GameServer - GSS
 * [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]]
