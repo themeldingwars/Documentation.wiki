@@ -6,10 +6,10 @@
     - [Matrix Connection Test Step Through](https://github.com/themeldingwars/Documentation/wiki/Matrix-Connection-Test)
     - [Packets](https://github.com/themeldingwars/Documentation/wiki/Packets)
         - MatrixServer
-        - GameServer - Control
-        - GameServer - Matrix
+        - Game:Control
+        - Game:Matrix
             - [Login](https://github.com/themeldingwars/Documentation/wiki/Login)
-        - GameServer - GSS
+        - Game:GSS
 - [[Tools]]
     - [Audio](https://github.com/themeldingwars/Documentation/wiki/Tools#audio)
     - [Gameplay](https://github.com/themeldingwars/Documentation/wiki/Tools#gameplay)
