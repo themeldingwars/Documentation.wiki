@@ -1,4 +1,5 @@
 # Packet Definition List
+_Note: The code below is not meant to be functional. It is only used as a way to convey the layout of the data._
 
 	struct PacketHeader {
 		[BigEndian]
