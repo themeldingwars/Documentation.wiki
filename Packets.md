@@ -6,7 +6,7 @@
 
 ## MatrixServer
 	struct MatrixPacketHeader {
-		uint SocketID;
+		PacketHeader BaseHeader;
 		char[4] MessageID;
 	}
 * [[HEHE|MatrixServer/HEHE]]
@@ -17,7 +17,7 @@
 
 ## GameServer
 	struct GamePacketHeader {
-		uint SocketID;
+		PacketHeader BaseHeader;
 		
 		// CCRRSLLLLLLLLLLL
 		byte Channel;	// 2 bits
@@ -29,6 +29,10 @@
 		ushort SequenceNumber;
 	}
 ### GameServer - Control
+	struct ControlPacket{
+		GamePacketHeader BaseHeader;
+		byte MessageID;
+	}
 * [[CloseConnection|GameServer/Control/CloseConnection]]
 * [[MatrixAck|GameServer/Control/MatrixAck]]
 * [[ReliableGSSAck|GameServer/Control/ReliableGSSAck]]
@@ -37,7 +41,17 @@
 * [[MTUProbe|GameServer/Control/MTUProbe]]
 
 ### GameServer - Matrix
+	struct MatrixPacket{
+		GamePacketHeader BaseHeader;
+		byte MessageID;
+	}
 * [[Login|GameServer/Matrix/Login]]
 
 ### GameServer - GSS
+	struct GSSPacket{
+		GamePacketHeader BaseHeader;
+		byte ControllerID;
+		ulong EntityID; // 7 bytes
+		byte MessageID;
+	}
 * [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]]
