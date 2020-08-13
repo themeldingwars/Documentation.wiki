@@ -1,3 +1,5 @@
+	[ControllerID(0)]
+	[EntityID(ServerInstanceID)]
 	[MessageID(86)]
 	struct ArcCompletionHistoryUpdate {
 		byte NumEntries;
