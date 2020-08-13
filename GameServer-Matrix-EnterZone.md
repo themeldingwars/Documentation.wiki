@@ -1,5 +1,5 @@
 	[MessageID(37)]
-	struct LoginPacket {
+	struct EnterZone {
 		ulong InstanceId;
 		uint ZoneId;
 		ulong ZoneTimestamp;
