@@ -8,9 +8,10 @@
 * [[ABRT|MatrixServer/ABRT]]
 
 ## GameServer - Control
+* [[Login|GameServer/Control/Login]]
 
 ## GameServer - Matrix
 * [[Login|GameServer/Matrix/Login]]
 
 ## GameServer - GSS
-* [[ArcCompletionHistoryUpdate|GameServer/Matrix/ArcCompletionHistoryUpdate]]
+* [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]]
