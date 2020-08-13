@@ -54,5 +54,5 @@
 		ulong EntityID; // 7 bytes
 		byte MessageID;
 	}
-* Controller: Generic (0)
+* Controller: Generic (0) - Entity: InstanceID
     * 86: [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]]
