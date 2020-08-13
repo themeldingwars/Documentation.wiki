@@ -18,6 +18,8 @@
 ## GameServer
 	struct GamePacketHeader {
 		uint SocketID;
+		
+		// CCRRSLLLLLLLLLLL
 		byte Channel;	// 2 bits
 		byte ResendCount;	// 2 bits
 		bool IsSplit;	// 1 bit
