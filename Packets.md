@@ -2,18 +2,18 @@
 
 ## MatrixServer
 
-[[HEHE|MatrixServer/HEHE]]
-[[POKE|MatrixServer/POKE]]
-[[KISS|MatrixServer/KISS]]
-[[HUGG|MatrixServer/HUGG]]
-[[ABRT|MatrixServer/ABRT]]
+* [[HEHE|MatrixServer/HEHE]]
+* [[POKE|MatrixServer/POKE]]
+* [[KISS|MatrixServer/KISS]]
+* [[HUGG|MatrixServer/HUGG]]
+* [[ABRT|MatrixServer/ABRT]]
 
 ## GameServer - Control
 
 ## GameServer - Matrix
 
-[[Login]]
+* [[Login]]
 
 ## GameServer - GSS
 
-[[ArcCompletionHistoryUpdate]]
+* [[ArcCompletionHistoryUpdate]]
