@@ -1,6 +1,14 @@
 # Packet Definition List
 
+	struct PacketHeader {
+		uint SocketID;
+	}
+
 ## MatrixServer
+	struct MatrixPacketHeader {
+		uint SocketID;
+		char[4] MessageID;
+	}
 * [[HEHE|MatrixServer/HEHE]]
 * [[POKE|MatrixServer/POKE]]
 * [[KISS|MatrixServer/KISS]]
