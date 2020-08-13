@@ -1,5 +1,5 @@
 	[MessageID(17)]
-	struct LoginPacket {
+	struct Login {
 		byte Unk1;
 		ushort ClientVersion;
 		byte[3] Unk2;
