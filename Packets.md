@@ -1,6 +1,7 @@
 # Packet Definition List
 
 	struct PacketHeader {
+		[BigEndian]
 		uint SocketID;
 	}
 
@@ -19,11 +20,13 @@
 	struct GamePacketHeader {
 		PacketHeader BaseHeader;
 		
+		[BigEndian]
+		ushort PacketInfo;
 		// CCRRSLLLLLLLLLLL
-		byte Channel;	// 2 bits
-		byte ResendCount;	// 2 bits
-		bool IsSplit;	// 1 bit
-		ushort Length;	// 11 bits
+		// byte Channel;	// 2 bits
+		// byte ResendCount;	// 2 bits
+		// bool IsSplit;	// 1 bit
+		// ushort Length;	// 11 bits
 		
 		// If Channel == 1 || Channel == 2 || Channel == 3
 		ushort SequenceNumber;
