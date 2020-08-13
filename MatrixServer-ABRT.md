@@ -1,0 +1,3 @@
+	[MessageID("ABRT")]
+	struct Abrt {
+	}
