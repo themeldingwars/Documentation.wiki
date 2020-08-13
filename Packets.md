@@ -10,9 +10,7 @@
 ## GameServer - Control
 
 ## GameServer - Matrix
-
-* [[Login]]
+* [[Login|GameServer/Matrix/Login]]
 
 ## GameServer - GSS
-
-* [[ArcCompletionHistoryUpdate]]
+* [[ArcCompletionHistoryUpdate|GameServer/Matrix/ArcCompletionHistoryUpdate]]
