@@ -29,6 +29,7 @@
 		// ushort Length;	// 11 bits
 		
 		// If Channel == 1 || Channel == 2 || Channel == 3
+		[BigEndian]
 		ushort SequenceNumber;
 	}
 ### GameServer - Control
@@ -54,6 +55,7 @@
 	struct GSSPacket{
 		GamePacketHeader BaseHeader;
 		byte ControllerID;
+		[BigEndian]
 		ulong EntityID; // 7 bytes
 		byte MessageID;
 	}
