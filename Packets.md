@@ -33,19 +33,19 @@
 		GamePacketHeader BaseHeader;
 		byte MessageID;
 	}
-* [[CloseConnection|GameServer/Control/CloseConnection]]
-* [[MatrixAck|GameServer/Control/MatrixAck]]
-* [[ReliableGSSAck|GameServer/Control/ReliableGSSAck]]
-* [[TimeSyncRequest|GameServer/Control/TimeSyncRequest]]
-* [[TimeSyncResponse|GameServer/Control/TimeSyncResponse]]
-* [[MTUProbe|GameServer/Control/MTUProbe]]
+* [[CloseConnection|GameServer/Control/CloseConnection]] (MsgID: 0)
+* [[MatrixAck|GameServer/Control/MatrixAck]] (MsgID: 2)
+* [[ReliableGSSAck|GameServer/Control/ReliableGSSAck]] (MsgID: 3)
+* [[TimeSyncRequest|GameServer/Control/TimeSyncRequest]] (MsgID: 4)
+* [[TimeSyncResponse|GameServer/Control/TimeSyncResponse]] (MsgID: 5)
+* [[MTUProbe|GameServer/Control/MTUProbe]] (MsgID: 6)
 
 ### GameServer - Matrix
 	struct MatrixPacket{
 		GamePacketHeader BaseHeader;
 		byte MessageID;
 	}
-* [[Login|GameServer/Matrix/Login]]
+* [[Login|GameServer/Matrix/Login]] (MsgID: 17)
 
 ### GameServer - GSS
 	struct GSSPacket{
@@ -54,4 +54,5 @@
 		ulong EntityID; // 7 bytes
 		byte MessageID;
 	}
-* [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]]
+* ControllerID = 0; Controller = Generic
+    * [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]] (MsgID: 86)
