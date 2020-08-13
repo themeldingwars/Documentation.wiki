@@ -24,6 +24,9 @@
 		byte ResendCount;	// 2 bits
 		bool IsSplit;	// 1 bit
 		ushort Length;	// 11 bits
+		
+		// If Channel == 1 || Channel == 2 || Channel == 3
+		ushort SequenceNumber;
 	}
 ### GameServer - Control
 * [[CloseConnection|GameServer/Control/CloseConnection]]
