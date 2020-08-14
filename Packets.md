@@ -113,3 +113,4 @@ _Note: The code below is not meant to be functional. It is only used as a way to
 	}
 * Controller: Generic (0) - Entity: InstanceID
     * 86: [[ArcCompletionHistoryUpdate|GameServer/GSS/ArcCompletionHistoryUpdate]]
+    * 87: [[JobLedgerEntriesUpdate|GameServer/GSS/JobLedgerEntriesUpdate]]
