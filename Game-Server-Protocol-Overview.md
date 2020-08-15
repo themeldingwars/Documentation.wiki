@@ -145,7 +145,7 @@ eg if the `Resend Count` is 1 then we would XOR all the data after the  `Sequenc
 ### Channel 2 and 3
 The next part of the header is common for both of these channels.
 ```cpp
-[byte]           [byte[6]]    [byte] 
+[byte]           [byte[7]]    [byte] 
 -------------    ---------    ------------
 Controller ID    Entiy ID     Msg ID
 ```
