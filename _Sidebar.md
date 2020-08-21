@@ -1,14 +1,18 @@
-- [[API]]
-- [[Formats]]
 - [[Notes]]
+    - [[Authentication]]
+    - [[Domains]]
+    - [[netlib]]
+    - [[URLs]]
+    - [[CodingLibs]]
+    - [[SDB Table Contents]]
 - [[Protocols]]
-    - [Game Server Protocol Overview](https://github.com/themeldingwars/Documentation/wiki/Game-Server-Protocol-Overview)
-    - [Matrix Connection Test Step Through](https://github.com/themeldingwars/Documentation/wiki/Matrix-Connection-Test)
-    - [Packets](https://github.com/themeldingwars/Documentation/wiki/Packets)
+    - [[Game Server Protocol Overview]]
+    - [[Matrix Connection Test Step Through|Matrix-Connection-Test]]
+    - [[Packets]]
 - [[Tools]]
-    - [Audio](https://github.com/themeldingwars/Documentation/wiki/Tools#audio)
-    - [Gameplay](https://github.com/themeldingwars/Documentation/wiki/Tools#gameplay)
-    - [General](https://github.com/themeldingwars/Documentation/wiki/Tools#general)
-    - [Graphics](https://github.com/themeldingwars/Documentation/wiki/Tools#graphics)
-    - [Networking](https://github.com/themeldingwars/Documentation/wiki/Tools#networking)
-    - [Physics](https://github.com/themeldingwars/Documentation/wiki/Tools#physics)
+    - [[Audio|Tools#audio]]
+    - [[Gameplay|Tools#gameplay]]
+    - [[General|Tools#general]]
+    - [[Graphics|Tools#graphics]]
+    - [[Networking|Tools#networking]]
+    - [[Physics|Tools#physics]]
