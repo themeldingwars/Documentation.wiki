@@ -9,6 +9,7 @@
 ### Table 47 - Vehicles or vehicle npcs
 ### Table 58 - Weapons?
 ### Table 73 - Emotes
+### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
 ### Table 112 - Aptitude Command Defs and environment
 ### Table 115 - Languages
