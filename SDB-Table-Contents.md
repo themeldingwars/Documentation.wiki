@@ -26,5 +26,5 @@
 ### Table 280 - CharacterTypeId
 ### Table 330 - Damage Types
 ### Table 362 - Frame stats or npc related?
-### Table 450 - Drop/Loot table definitions
+### Table 450 - Drop/Loot table names
 ### Table 480 - Might be carryable objects
