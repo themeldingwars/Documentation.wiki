@@ -27,4 +27,4 @@
 ### Table 330 - Damage Types
 ### Table 362 - Frame stats or npc related?
 ### Table 450 - Drop/Loot table names
-### Table 480 - Might be carryable objects
+### Table 480 - Carryable objects
