@@ -4,7 +4,7 @@
 ### Table 19 - Abilities
 ### Table 28 - Vehicle classes (as referred to by vehicle_class column in table 47)
 ### Table 31 - Strings / Localization
-### Table 42 - Weapon related
+### Table 42 - Weapon related (Primary/secondary fire definitions?)
 ### Table 46 - "Status Effects" (For Aptitude chains)
 ### Table 47 - Vehicles or vehicle npcs
 ### Table 58 - Weapons?
