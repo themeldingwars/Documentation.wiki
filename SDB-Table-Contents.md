@@ -25,6 +25,7 @@
 ### Table 245 - Loadouts
 ### Table 280 - CharacterTypeId
 ### Table 330 - Damage Types
+### Table 333 - Resistance Types
 ### Table 362 - Frame stats or npc related?
 ### Table 450 - Drop/Loot table names
 ### Table 453 - Drop/Loot table contents?
