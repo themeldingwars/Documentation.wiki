@@ -17,7 +17,6 @@
 ### Table 146 - Vehicle related
 ### Table 174 - Item data
 ### Table 177 - Deployable or terminal Types?
-### Table 181 - Projectile related (hitshake, splashrange, damagetype)
 ### Table 187 - Calldowns/Deployable related (I think the id column here is deployableTypeId)
 ### Table 214 - Base stats for items
 ### Table 223 - Stats/Attributes
