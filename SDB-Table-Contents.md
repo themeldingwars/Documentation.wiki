@@ -23,6 +23,7 @@
 ### Table 223 - Stats/Attributes
 ### Table 240 - CharacterInfoId
 ### Table 245 - Loadouts
+### Table 224 - VisualGroups
 ### Table 280 - CharacterTypeId
 ### Table 330 - Damage Types
 ### Table 333 - Resistance Types
