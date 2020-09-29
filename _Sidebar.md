@@ -5,6 +5,7 @@
     - [[URLs]]
     - [[CodingLibs]]
     - [[SDB Table Contents]]
+    - [[Bitfields and indexes]]
 - [[Protocols]]
     - [[Game Server Protocol Overview]]
     - [[Matrix Connection Test Step Through|Matrix-Connection-Test]]
