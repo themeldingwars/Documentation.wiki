@@ -1,4 +1,5 @@
 * [[Character Permissions]]
 * [[Character Staff Flags]]
+* [[Character State]]
 * [[Loadout Slots]]
 * [[Races]]
