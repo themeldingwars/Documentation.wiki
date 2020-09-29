@@ -1,0 +1,13 @@
+## Index
+* 0:  "human"
+* 1:  "???"
+* 2:  "dark_one"
+* 3:  "???"
+* 4:  "???"
+* 5:  "???"
+* 6:  "monster"
+* 7:  "friendly"
+* 8:  "melding"
+* 9:  "gaea"
+* 10: "bandit"
+* 11: "neutral"
