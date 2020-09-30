@@ -1,6 +1,7 @@
-### Table 4 - Dialog/Sound events
+### Table 4 - Radio message and dialog, specifies sound id (sound_event_id)
 ### Table 7 - Missions
 ### Table 11 - "Stat Events" for the PostStatEvent message
+### Table 14 - Sound id (sound_event), Dialog (record_id)
 ### Table 19 - Abilities
 ### Table 28 - Vehicle classes (as referred to by vehicle_class column in table 47)
 ### Table 31 - Strings / Localization
@@ -9,15 +10,18 @@
 ### Table 47 - Vehicles or vehicle npcs
 ### Table 58 - Weapons?
 ### Table 73 - Emotes
+### Table 84 - Sound record (file) to sound bank (asset_id)
 ### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
 ### Table 112 - Aptitude Command Defs and environment
+### Table 114 - Sound record (name) to sound bank (asset_id), localized (language)
 ### Table 115 - Languages
-### Table 120 - Projectiles / "AmmoTypes"
+### Table 120 - Projectiles ("AmmoTypes")
+### Table 126 - Sound bank (asset_id) to sound_id (id)
 ### Table 146 - Vehicle related
 ### Table 174 - Item data
-### Table 177 - Deployable or terminal Types?
-### Table 187 - Calldowns/Deployable related (I think the id column here is deployableTypeId)
+### Table 177 - Terminal/deployable Types?
+### Table 187 - DeployableTypeId
 ### Table 214 - Base stats for items
 ### Table 223 - Stats/Attributes
 ### Table 240 - CharacterInfoId
