@@ -32,6 +32,7 @@
 ### Table 333 - Resistance Types
 ### Table 362 - Chassis Types/Base values
 ### Table 419 - Job Boards
+### Table 423 - Calldown categories
 ### Table 450 - Drop/Loot table names
 ### Table 453 - Drop/Loot table contents?
 ### Table 480 - Carryable objects
