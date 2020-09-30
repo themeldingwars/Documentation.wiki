@@ -35,4 +35,5 @@
 ### Table 423 - Calldown categories
 ### Table 450 - Drop/Loot table names
 ### Table 453 - Drop/Loot table contents?
+### Table 469 - Thumpers
 ### Table 480 - Carryable objects
