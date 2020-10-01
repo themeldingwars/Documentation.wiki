@@ -7,5 +7,4 @@
 * Respawning
 * Traumatized
 * Ghost
-* fail_no_targets
 * Spawning
