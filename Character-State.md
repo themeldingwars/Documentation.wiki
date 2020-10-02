@@ -1,10 +1,8 @@
 ## Index
-* Dead: 2
-* Incapacitated: 4
-* Living: 6
-
-## Might exist (based on SDB Table 557):
-* Respawning
-* Traumatized
-* Ghost
-* Spawning
+* 0: Spawning
+* 1: Ghost
+* 2: Dead
+* 3: Respawning
+* 4: Incapacitated
+* 5: Traumatized
+* 6: Living
