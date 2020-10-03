@@ -3,3 +3,4 @@
 * [[Character State]]
 * [[Loadout Slots]]
 * [[Races]]
+* [[Chat Channels]]
