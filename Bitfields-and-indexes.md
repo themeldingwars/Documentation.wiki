@@ -1,6 +1,7 @@
 * [[Character Permissions]]
 * [[Character Staff Flags]]
 * [[Character State]]
+* [[Character Movestate]]
 * [[Loadout Slots]]
 * [[Races]]
 * [[Chat Channels]]
