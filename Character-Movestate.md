@@ -23,7 +23,7 @@ Current understanding is one byte indicates input and the other indicates state.
 * 0x90 - Glider-Stalling
 * 0xa0 - Knockdown
 * 0xb0 - Knockdown-Falling
-* 0x0c - Jetpack-Sprint
+* 0xc0 - Jetpack-Sprint
 * 0xd0 - Occupant
 
 Other state values may be invalid.
