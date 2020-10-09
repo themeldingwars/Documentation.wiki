@@ -2,6 +2,6 @@
 * [[Character Staff Flags]]
 * [[Character State]]
 * [[Character Movestate]]
-* [[Loadout Slots]]
+* [[Loadout Slot Types]]
 * [[Races]]
 * [[Chat Channels]]
