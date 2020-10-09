@@ -5,7 +5,6 @@
 * "Ability1": 7
 * "Ability2": 8
 * "Ability3": 9
-* "MaybeAbilityAux": 10
 * "GearTorso": 116
 * "GearAuxWeapon": 122
 * "GearMedicalSystem": 123
