@@ -24,9 +24,10 @@
 ### Table 187 - DeployableTypeId
 ### Table 214 - Base stats for items
 ### Table 223 - Stats/Attributes
+### Table 224 - VisualGroups
 ### Table 240 - CharacterInfoId
 ### Table 245 - Loadouts
-### Table 224 - VisualGroups
+### Table 251 - Loadout Slotted Items
 ### Table 273 - Warpaint Palettes
 ### Table 280 - CharacterTypeId
 ### Table 330 - Damage Types
