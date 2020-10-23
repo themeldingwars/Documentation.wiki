@@ -32,6 +32,7 @@
 ### Table 251 - Loadout Slotted Items
 ### Table 273 - Warpaint Palettes
 ### Table 280 - CharacterTypeId
+### Table 307 - Titles
 ### Table 330 - Damage Types
 ### Table 333 - Resistance Types
 ### Table 362 - Chassis Types/Base values
