@@ -12,6 +12,7 @@
 ### Table 58 - Weapons?
 ### Table 73 - Emotes
 ### Table 77 - Aptitude Effect (statusfx_id) tag (tagtype_id)?
+### Table 79 - Weapon visuals?
 ### Table 84 - Sound record (file) to sound bank (asset_id)
 ### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
