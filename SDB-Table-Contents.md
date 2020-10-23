@@ -22,6 +22,7 @@
 ### Table 120 - Projectiles ("AmmoTypes")
 ### Table 126 - Sound bank (asset_id) to sound_id (id)
 ### Table 146 - Vehicle related
+### Table 152 - TinyObjectView Defs ?
 ### Table 174 - Item data
 ### Table 177 - Terminal/deployable Types?
 ### Table 187 - DeployableTypeId
