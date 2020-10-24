@@ -1,0 +1,27 @@
+```
+0: basic
+1: weapon
+2: chassis
+3: ???
+4: ability_module
+5: fire_module
+6: scope_module
+7: consumable
+8: ???
+9: powerup
+10: frame_module
+11: weapon_module
+12: blueprint
+13: resource_item
+14: crafting_station
+15: palette_module
+16: ???
+17: crafting_component
+18: crafting_subcomponent
+19: perk_module
+20: gear_upgrade
+21: item_module
+22: lock_box_key
+23: tinker_tools
+24: fabrication_recipe
+```
