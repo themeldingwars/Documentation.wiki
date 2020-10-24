@@ -4,3 +4,4 @@
 * [[Character Movestate]]
 * [[Races]]
 * [[Chat Channels]]
+* [[Item Types]]
