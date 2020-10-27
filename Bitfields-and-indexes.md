@@ -5,3 +5,4 @@
 * [[Races]]
 * [[Chat Channels]]
 * [[Item Types]]
+* [[Terminal Types]]
