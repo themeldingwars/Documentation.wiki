@@ -39,6 +39,7 @@
 ### Table 333 - Resistance Types
 ### Table 362 - Chassis Types/Base values
 ### Table 380 - Loadout Slots
+### Table 389 - XP Requirement per level
 ### Table 419 - Job Boards
 ### Table 423 - Calldown categories
 ### Table 450 - Drop/Loot table names
