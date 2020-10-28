@@ -6,3 +6,4 @@
 * [[Chat Channels]]
 * [[Item Types]]
 * [[Terminal Types]]
+* [[Interaction Types]]
