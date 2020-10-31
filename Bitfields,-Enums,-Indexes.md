@@ -7,3 +7,4 @@
 * [[Item Types]]
 * [[Terminal Types]]
 * [[Interaction Types]]
+* [[Combat Flags]]
