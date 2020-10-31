@@ -25,6 +25,4 @@ immune_falldamage
 immune_physics
 immune_death
 restrict_stumble
-
-and 3 more
 ```
