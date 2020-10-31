@@ -1,36 +1,47 @@
 ## Bitfield
-* 1 - Movement and camera
-* 2 - Sprint
-* 4 - Jump
-* 8 - ?
-* 16 - Weapon
-* 32 - ?
-* 64 - Abilities (according to GetPermissions, but more things need to be set for it to work)
-* 128 - ?
-* 256 - ?
-* 512 - ?
-* 1024 - Glider
-* 2048 - ?
-* 4096 - Jetpack
-* 8192 - ?
-* 16384 - ?
-* 32768 - ?
-* 65536 - "new_character" shows up in GetPermissions
-* 131072 - briefly fades the glider HUD when set
-* 262144 - Crouch
-* 524288 - Gravity-less / freefloat 
-* 1048576 - "detect_resources"
-* 2097152 - ?
-* 4194304 - ?
-* 8388608 - ?
-* 16777216 - ?
-* 33554432 - ?
-* 67108864 - ?
-* 134217728 - "self_revive"
-* 268435456 - "respawn_input"
-* 536870912 - "free_repairs"
-* 1073741824 - ?
-* 2147483648 - ?
+```
+
+
+2^0 - Movement and camera
+2^1 - Sprint
+2^2 - Jump
+2^3 - ???
+
+2^4 - Weapon
+2^5 - ???
+2^6 - Abilities (2^22 and 2^30 are needed too)
+2^7 - ???
+
+2^8 - ???
+2^9 - Allows you to jump in midair, indefinitely
+2^10 - Glider
+2^11 - ???
+
+2^12 - Jetpack
+2^13 - ???
+2^14 - ???
+2^15 - ???
+
+2^16 - "new_character"
+2^17 - Glider HUD
+2^18 - Crouch
+2^19 - Gravity-less / floating
+
+2^20 - "detect_resources"
+2^21 - ???
+2^22 - Calldown Abilities (2^6 is neded too)
+2^23 - ???
+
+2^24 - ???
+2^25 - ???
+2^26 - ???
+2^27 - "self_revive"
+
+2^28 - "respawn_input"
+2^29 - "free_repairs"
+2^30 - Battleframe Abilities (2^6 is neded too)
+2^31 - ???
+```
 
 ## Examples
 * 3756323071 - Regular
