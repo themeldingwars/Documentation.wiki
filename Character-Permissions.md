@@ -1,7 +1,5 @@
 ## Bitfield
 ```
-
-
 2^0 - Movement and camera
 2^1 - Sprint
 2^2 - Jump
