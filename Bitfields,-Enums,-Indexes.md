@@ -8,3 +8,4 @@
 * [[Terminal Types]]
 * [[Interaction Types]]
 * [[Combat Flags]]
+* [[Warpaint Palette Types]]
