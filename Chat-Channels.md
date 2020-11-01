@@ -1,24 +1,24 @@
 ## Index
 ```
-"invalid":       0,
-"zone":          1,
-"community":     2,
-"team":          3,
-"zone_lang":     4,
-"encounter":     5,
-"say":           6,
-"yell":          7,
-"whisper":       8,
-"army":          9,
-"officer":       10,
-"debug":         11,
-"squad":         12,
-"platoon":       13,
-"friends":       14,
-"sin_speaker":   15,
-"sin_messenger": 16,
-"admin":         17,
-"unknown":       18
+0:  "invalid"
+1:  "zone"
+2:  "community"
+3:  "team"
+4:  "zone_lang"
+5:  "encounter"
+6:  "say"
+7:  "yell"
+8:  "whisper"
+9:  "army"
+10: "officer"
+11: "debug"
+12: "squad"
+13: "platoon"
+14: "friends"
+15: "sin_speaker"
+16: "sin_messenger"
+17: "admin"
+18: "unknown"
 ```
 
 ## Unknown:
