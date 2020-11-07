@@ -47,3 +47,4 @@
 ### Table 469 - Thumpers
 ### Table 480 - Carryable objects
 ### Table 503 - Item Sub Types / "Resource" Types
+### Table 533 - World Object Level Range
