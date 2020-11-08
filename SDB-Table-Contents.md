@@ -23,6 +23,7 @@
 ### Table 126 - Sound bank (asset_id) to sound_id (id)
 ### Table 146 - Vehicle related
 ### Table 152 - TinyObjectView Defs ?
+### Table 155 - Map Marker Types
 ### Table 174 - Item data
 ### Table 177 - Deployable Categories?
 ### Table 187 - DeployableTypeId
