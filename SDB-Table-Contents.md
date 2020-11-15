@@ -28,6 +28,7 @@
 ### Table 174 - Item data
 ### Table 177 - Deployable Categories?
 ### Table 187 - DeployableTypeId
+### Table 197 - Turret Types
 ### Table 214 - Base stats for items
 ### Table 223 - Stats/Attributes
 ### Table 224 - VisualGroups
