@@ -16,6 +16,7 @@
 ### Table 84 - Sound record (file) to sound bank (asset_id)
 ### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
+### Table 109 - headaccessory_id to head_id
 ### Table 112 - Aptitude Command Defs and environment
 ### Table 114 - Sound record (name) to sound bank (asset_id), localized (language)
 ### Table 115 - Languages
