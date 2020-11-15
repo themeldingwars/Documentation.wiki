@@ -43,6 +43,7 @@
 ### Table 389 - XP Requirement per level
 ### Table 419 - Job Boards
 ### Table 423 - Calldown categories
+### Table 429 - Accessory Male / Female lookups 
 ### Table 450 - Drop/Loot table names
 ### Table 453 - Drop/Loot table contents?
 ### Table 469 - Thumpers
