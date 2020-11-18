@@ -6,13 +6,13 @@
 ### Table 28 - Vehicle classes (as referred to by vehicle_class column in table 47)
 ### Table 31 - Strings / Localization
 ### Table 37 - Chunkid / Zoneid
-### Table 42 - Weapon related (Primary/secondary fire definitions?)
+### Table 42 - Weapon Type Id (as referred to by table 79)
 ### Table 46 - "Status Effects" (For Aptitude chains)
 ### Table 47 - Vehicles or vehicle npcs
-### Table 58 - Weapons?
+### Table 58 - Weapon data (weapon_id == sdb id)
 ### Table 73 - Emotes
 ### Table 77 - Aptitude Effect (statusfx_id) tag (tagtype_id)?
-### Table 79 - Weapon visuals?
+### Table 79 - Weapon visuals and type (id == sdb id)
 ### Table 84 - Sound record (file) to sound bank (asset_id)
 ### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
