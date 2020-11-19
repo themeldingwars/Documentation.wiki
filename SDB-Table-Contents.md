@@ -25,13 +25,16 @@
 ### Table 146 - Vehicle related
 ### Table 152 - TinyObjectView Defs ?
 ### Table 155 - Map Marker Types
+### Table 171 - Deployable hint types for npcs
 ### Table 174 - Item data
 ### Table 177 - Deployable Categories?
 ### Table 187 - DeployableTypeId
 ### Table 197 - Turret Types
+### Table 213 - Deployable Hardpoint Types
 ### Table 214 - Base stats for items
 ### Table 223 - Stats/Attributes
 ### Table 224 - VisualGroups
+### Table 228 - Deployable Hardpoint Types to Deployables (which can be spawned into them?)
 ### Table 240 - CharacterInfoId
 ### Table 245 - Loadouts
 ### Table 251 - Loadout Slotted Items
@@ -41,6 +44,7 @@
 ### Table 330 - Damage Types
 ### Table 333 - Resistance Types
 ### Table 362 - Chassis Types/Base values
+### Table 372 - Visual overrides?
 ### Table 380 - Loadout Slots
 ### Table 389 - XP Requirement per level
 ### Table 419 - Job Boards
