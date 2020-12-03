@@ -38,6 +38,7 @@
 ### Table 240 - CharacterInfoId
 ### Table 245 - Loadouts
 ### Table 251 - Loadout Slotted Items
+### Table 251 - Eyes
 ### Table 273 - Warpaint Palettes
 ### Table 280 - CharacterTypeId
 ### Table 307 - Titles
