@@ -41,6 +41,7 @@
 ### Table 252 - Eyes
 ### Table 273 - Warpaint Palettes
 ### Table 280 - CharacterTypeId
+### Table 301 - Warpaint Patterns
 ### Table 307 - Titles
 ### Table 330 - Damage Types
 ### Table 333 - Resistance Types
