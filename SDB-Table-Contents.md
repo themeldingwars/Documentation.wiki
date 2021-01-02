@@ -2,6 +2,7 @@
 ### Table 7 - Missions
 ### Table 11 - "Stat Events" for the PostStatEvent message
 ### Table 14 - Sound id (sound_event), Dialog (record_id)
+### Table 14 - Zones (loading screen info)
 ### Table 19 - Abilities
 ### Table 28 - Vehicle classes (as referred to by vehicle_class column in table 47)
 ### Table 31 - Strings / Localization
