@@ -15,6 +15,7 @@
 ### Table 77 - Aptitude Effect (statusfx_id) tag (tagtype_id)?
 ### Table 79 - Weapon visuals and type (id == sdb id)
 ### Table 84 - Sound record (file) to sound bank (asset_id)
+### Table 85 - Head info (eg, male / female heads, player usable)
 ### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
 ### Table 109 - headaccessory_id to head_id
