@@ -18,6 +18,7 @@
 ### Table 85 - Head info (eg, male / female heads, player usable)
 ### Table 91 - Perks
 ### Table 94 - Aptitude Chain/Commands
+### Table 104 - Hair style listing
 ### Table 109 - headaccessory_id to head_id
 ### Table 112 - Aptitude Command Defs and environment
 ### Table 114 - Sound record (name) to sound bank (asset_id), localized (language)
