@@ -9,3 +9,4 @@
 * [[Interaction Types]]
 * [[Combat Flags]]
 * [[Warpaint Palette Types]]
+* [[Item Flags]]
