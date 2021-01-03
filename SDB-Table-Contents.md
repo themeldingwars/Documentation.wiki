@@ -34,7 +34,7 @@
 ### Table 187 - DeployableTypeId
 ### Table 197 - Turret Types
 ### Table 213 - Deployable Hardpoint Types
-### Table 214 - Base stats for items
+### Table 214 - Base stats for items (item attribute values)
 ### Table 223 - Stats/Attributes
 ### Table 224 - VisualGroups
 ### Table 228 - Deployable Hardpoint Types to Deployables (which can be spawned into them?)
@@ -42,6 +42,7 @@
 ### Table 245 - Loadouts
 ### Table 251 - Loadout Slotted Items
 ### Table 252 - Eyes
+### Table 259 - Attribute Categories for items (item character_scalars values)
 ### Table 273 - Warpaint Palettes
 ### Table 280 - CharacterTypeId
 ### Table 301 - Warpaint Patterns
