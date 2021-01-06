@@ -54,6 +54,7 @@
 ### Table 372 - Visual overrides?
 ### Table 380 - Loadout Slots
 ### Table 389 - XP Requirement per level
+### Table 418 - Item abilities/passives (id == item_sdb_id, ability_chain_id == ability to trigger when item is equipped)
 ### Table 419 - Job Boards
 ### Table 423 - Calldown categories
 ### Table 429 - Accessory Male / Female lookups 
