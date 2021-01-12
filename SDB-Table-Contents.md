@@ -1,3 +1,4 @@
+## Notice: SDBrowser now has complete coverage of all the table names, so this page is largely irrelevant.
 ### Table 4 - Radio message and dialog, specifies sound id (sound_event_id)
 ### Table 7 - Missions
 ### Table 11 - "Stat Events" for the PostStatEvent message
