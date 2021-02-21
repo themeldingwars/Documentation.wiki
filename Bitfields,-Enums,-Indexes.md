@@ -10,3 +10,4 @@
 * [[Combat Flags]]
 * [[Warpaint Palette Types]]
 * [[Item Flags]]
+* [[Attachment Role]]
