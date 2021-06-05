@@ -11,3 +11,4 @@
 * [[Warpaint Palette Types]]
 * [[Item Flags]]
 * [[Attachment Role]]
+* [[XP Reward Types]]
