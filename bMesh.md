@@ -1,4 +1,4 @@
-[[bmesh]] files, which I assume stands for Binary Mesh are used for the majority of the meshes in Firefall, with [[r5a]] files holding some UI meshes and the terrain geo being in another.
+[[bMesh]] files, which I assume stands for Binary Mesh are used for the majority of the meshes in Firefall, with [[R5A]] files holding some UI meshes and the terrain geo being in another.
 
 ## 010 Editor Template
 
