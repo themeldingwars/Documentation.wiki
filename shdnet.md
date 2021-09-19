@@ -1,0 +1,1 @@
+ShdNet files are exported Shaders for Materials (MTL). They follow the same format scheme of a Material from the `<Shader>` point onwards. They are designed for easy reuse of common material shaders within a common format.
