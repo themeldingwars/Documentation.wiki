@@ -2,7 +2,7 @@ Static Database, `clientdb.sd2` located in `system/db` is the database file that
 
 ## Implementations
 
-- Read and Writer have been implemented in FauFau: [StaticDB.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/StaticDB.cs)
+- Reader and Writer have been implemented in FauFau: [StaticDB.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/StaticDB.cs)
 - [[Decoding C++ Code below|sd2#c-example]]
 
 ## Tools
