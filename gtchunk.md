@@ -17,3 +17,7 @@ Chunk <integer (%i)>_<sequential integer (%04i)>_<sequential integer (%04i)> exc
 
 - [gtchunk.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/gtchunk.bt)
 - [gtchunk.payload.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/gtchunk.payload.bt)
+
+## Implementations
+
+- Read and Writer have been implemented in FauFau: [GtChunk.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/GtChunk.cs)
