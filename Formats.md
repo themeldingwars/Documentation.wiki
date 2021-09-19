@@ -17,7 +17,7 @@
 
 ## Graphics
 
-- [[bmesh]]
+- [[bMesh]]
 - [[pfx]]
 - [[shdnet]]
 - [[vgeo_idx]]
