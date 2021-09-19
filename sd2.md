@@ -5,6 +5,11 @@ Static Database, `clientdb.sd2` located in `system/db` is the database file that
 - Read and Writer have been implemented in FauFau: [StaticDB.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/StaticDB.cs)
 - [[Decoding C++ Code below|sd2#c-example]]
 
+## Tools
+
+- [Brutus](https://github.com/themeldingwars/Brutus) - A SDB table & field name cracker
+- [SDBrowser](https://github.com/themeldingwars/SDBrowser) - Browser for Firefalls Static Database
+
 ## Known File Info
 
 * Magic is a signed int equaling `-629,491,106`
