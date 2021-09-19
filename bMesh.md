@@ -4,6 +4,14 @@
 
 - [bmesh.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/bmesh.bt)
 
+## Implementation
+
+- Read and Writer has been implemented in FauFau: [BMesh.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/BMesh.cs)
+
+## Tools
+
+- [[bMesh-Noesis-plugin]]
+
 ## Format
 
 The format is chunk based. Below is the format of each section/chunk or data types.
@@ -144,7 +152,3 @@ x = (x/256*100);
 ```
 File version 30 is the most current any version less is out dated and the engine will attpemt to update.
 ```
-
-## Tools
-
-- [[bMesh-Noesis-plugin]]
