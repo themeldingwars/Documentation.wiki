@@ -1,4 +1,4 @@
-SDB believed to stand for Static Database, are two files, ClientDB.SDB and CommonDB.SDB that were used before the newer SD2 format for Firefall. According to SignSrch they each contain different sections of compressed data.
+[[SDB]] believed to stand for Static Database, are two files, ClientDB.SDB and CommonDB.SDB that were used before the newer [[SD2]] format for Firefall. According to SignSrch they each contain different sections of compressed data.
 
 ## Versions
 
