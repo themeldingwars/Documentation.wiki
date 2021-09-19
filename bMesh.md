@@ -6,7 +6,7 @@
 
 ## Implementation
 
-- Read and Writer has been implemented in FauFau: [BMesh.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/BMesh.cs)
+- Reader and Writer have been implemented in FauFau: [BMesh.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/BMesh.cs)
 
 ## Tools
 
