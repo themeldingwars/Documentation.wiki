@@ -6,6 +6,10 @@ Files containing the minimap images / world map.
 
 - [worldMap.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/worldMap.bt)
 
+## Implementations
+
+- Read and Writer have been implemented in FauFau: [WorldMap.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/WorldMap.cs)
+
 ## File Structure
 
 ```
