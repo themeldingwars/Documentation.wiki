@@ -1,4 +1,4 @@
-[[gtchunk]] files are used along with [[gtzone]] and [[worldDir]] files. They contain a version that must match the version the game is expecting.
+[[gtChunk]] files are used along with [[gtZone]] and [[worldDir]] files. They contain a version that must match the version the game is expecting.
 
 Load order of chunk from client:
 
@@ -20,4 +20,4 @@ Chunk <integer (%i)>_<sequential integer (%04i)>_<sequential integer (%04i)> exc
 
 ## Implementations
 
-- Read and Writer have been implemented in FauFau: [GtChunk.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/GtChunk.cs)
+- Reader and Writer have been implemented in FauFau: [GtChunk.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/GtChunk.cs)
