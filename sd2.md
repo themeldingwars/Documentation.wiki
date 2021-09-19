@@ -1,5 +1,10 @@
 Static Database, `clientdb.sd2` located in `system/db` is the database file that contains the stats and item info for the items and entities in the game.
 
+## Implementations
+
+- Read and Writer have been implemented in FauFau: [StaticDB.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/StaticDB.cs)
+- [[Decoding C++ Code below|sd2#c-example]]
+
 ## Known File Info
 
 * Magic is a signed int equaling `-629,491,106`
