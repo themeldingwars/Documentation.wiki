@@ -10,7 +10,7 @@ The streaming format changes rather often as such it's important to note that th
 
 ## Implementations
 
-- Partial Read and Writer have been implemented in FauFau: [Nsr.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/Nsr.cs)
+- Partial Reader and Writer have been implemented in FauFau: [Nsr.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/Nsr.cs)
 
 ## Tools
 
