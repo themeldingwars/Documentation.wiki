@@ -6,6 +6,7 @@
     - [[CodingLibs]]
     - [[SDB Table Contents]]
     - [[Bitfields, Enums, Indexes]]
+- [[Formats]]
 - [[Protocols]]
     - [[Game Server Protocol Overview]]
     - [[Matrix Connection Test Step Through|Matrix-Connection-Test]]
