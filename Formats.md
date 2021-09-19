@@ -1,21 +1,38 @@
+## Animation
+
 - [[anet]]
 - [[anmd]]
-- [[bmesh]]
-- [[bnk]]
-- [[gtchunk]]
-- [[gtzone]]
-- [[hkx]]
-- [[nsr]]
-- [[pfx]]
 - [[r5a]]
+
+## Audio
+
+- [[bnk]]
+- [[wem]]
+
+## Game Data
+
+- [[nsr]]
 - [[sd2]]
 - [[sdb]]
+
+## Graphics
+
+- [[bmesh]]
+- [[pfx]]
 - [[shdnet]]
-- [[tmtl]]
 - [[vgeo_idx]]
 - [[vtex]]
 - [[vtex_idx]]
-- [[wem]]
+
+## Map
+
+- [[tmtl]]
+- [[gtchunk]]
+- [[gtzone]]
 - [[worldDir]]
 - [[worldMap]]
 - [[zone]]
+
+## Physics
+
+- [[hkx]]
