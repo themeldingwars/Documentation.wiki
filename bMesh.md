@@ -1,6 +1,8 @@
 [[bmesh]] files, which I assume stands for Binary Mesh are used for the majority of the meshes in Firefall, with [[r5a]] files holding some UI meshes and the terrain geo being in another.
 
-For the complete format, see the 010 Template: [bmesh.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/bmesh.bt)
+## 010 Editor Template
+
+- [bmesh.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/bmesh.bt)
 
 ## Format
 
