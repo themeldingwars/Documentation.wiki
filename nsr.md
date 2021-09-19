@@ -1,4 +1,4 @@
-The [[NSR]] files are better known as replay files since they hold the streaming data which allows to replay in-game recordings. This is an attempt to reverse engineer and document the format as best as possible.
+The Network Stream Relay ([[NSR]]) files are better known as replay files since they hold the streaming data which allows to replay in-game recordings. This is an attempt to reverse engineer and document the format as best as possible.
 
 The NSR format uses the little endian byte order, as such all the numbers are found "reversed" in the hex dump.
 
@@ -7,6 +7,15 @@ The streaming format changes rather often as such it's important to note that th
 ## 010 Editor Template
 
 - [nsr.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/nsr.bt)
+
+## Implementations
+
+- Partial Read and Writer have been implemented in FauFau: [Nsr.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/Nsr.cs)
+
+## Tools
+
+- [NSRViewer](https://github.com/themeldingwars/NSRViewer) - View Firefall Network Stream Relay (NSR) files
+- [nsrinfo](https://github.com/themeldingwars/nsrinfo) - C++ CLI tool to extract basic NSR info
 
 ## Compression
 
