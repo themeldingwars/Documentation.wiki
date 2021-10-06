@@ -12,6 +12,7 @@
 
 ## General
 
+* [[DepotDownloader]]
 * [[Ghidra]]
 * [[IDA]]
 
