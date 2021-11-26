@@ -10,7 +10,7 @@ The initial steps are done over HTTPS to a web server.
 * When the user clicks the "Enter World" button another HTTPS request is made to get an "Oracle Ticket"
 * The server sends back an oracle ticket like below.
 ```json
-"matrix_url": 127.0.0.1,
+"matrix_url": "127.0.0.1",
 "ticket": "A base64 encoded data string, contents not known as of yet",
 "datacenter": "localhost",
     "operator_override": {
