@@ -8,6 +8,6 @@
     - [[Console Variables Startup|V1297 Console Variables (Startup)]]
     - [[Console Variables|V1297 Console Variables (CVars)]]
 * 1962
-    - Bug Reports
-    - Console Commands
-    - Console Variables
+    - [[Bug Reports|V1962 Bug Reports]]
+    - [[Console Commands|V1962 Console Commands]]
+    - [[Console Variables|V1962 Console Variables (CVars)]]
