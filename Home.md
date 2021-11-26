@@ -7,6 +7,7 @@ Documentation for a specific tool can be found in the tools' own wiki pages, but
 ## Categories
 
 - [[API]]
+    - [[Lua API]]
 - [[Notes]]
 - [[Formats]]
 - [[Protocols]]
