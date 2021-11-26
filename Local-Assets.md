@@ -1,5 +1,3 @@
-# Local Assets
-
 There are situtations that may require wanting to load assets which are not part of the firefall base depot. In order to seamlessly support this, Local Asset Overriding can be enabled. When this is enabled, the game will prioritize loading assets in a new directory prior to searching for them in the standard system one. This can be helpful when wanting to perform rapid iteration over specific assets such as shaders while still running on top of a common base asset database.
 
 To enable Local Asset loading, use the following cvar:  
