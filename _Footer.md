@@ -1,0 +1,1 @@
+Visit our [[Forums|https://forums.TheMeldingWars.com]] and join us on [[Discord|https://discord.gg/3gUwHtc]] for more information.
