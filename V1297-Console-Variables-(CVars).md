@@ -1,6 +1,6 @@
 The following are all the cvars used in the Firefall V1297 R36412 Client.
 
-For just the variables on client startup place reference [[client-specific:1297:console-variables-startup|Console Variables (Startup)]]
+For just the variables on client startup place reference [[Console Variables (Startup)|V1297 Console Variables (Startup)]]
 
 Syntax displayed is **< cvar name >** = **< default / example value >**
 
