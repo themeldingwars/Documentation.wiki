@@ -1,6 +1,7 @@
 - [[Notes]]
     - [[Attaching Debuggers]]
     - [[Authentication]]
+    - [[Client Specific]]
     - [[Domains]]
     - [[netlib]]
     - [[URLs]]
