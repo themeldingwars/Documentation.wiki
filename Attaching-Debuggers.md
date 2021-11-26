@@ -1,5 +1,3 @@
-# Attaching Debuggers
-
 Old versions of Firefall used DumpTruck as a debugger. In newer versions of the game DumpTruck is no longer being used as a debugger and attempts to attach debuggers result in the client terminating itself. To work around DumpTruck being a Debugger in the old clients, WinDbg can be used to force disconnect it. With DumpTruck no longer an active debugger on Firefall any other debugger of choice can be attached in its place without issue.
 
 ## Setting Up WinDbg and Using Debuggers
