@@ -12,3 +12,4 @@
 * [[Item Flags]]
 * [[Attachment Role]]
 * [[XP Reward Types]]
+* [[CAIS State]]
