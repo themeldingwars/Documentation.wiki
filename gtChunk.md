@@ -13,6 +13,25 @@ Load order of chunk from client:
 Chunks have a maximum bounds size. Unsure of what exactly that size is though. When a chunk exceeds the maximum bounds the following error is returned.
 Chunk <integer (%i)>_<sequential integer (%04i)>_<sequential integer (%04i)> exceeds maximum bounds size. Please run Scene Validator in Forge!
 
+A Chunk is made up of node layers and those nodes can have sub layers. Some nodes are compressed as well.
+
+# GTChunk Format
+```csharp
+GTChunkRoot Root;
+GTChunkData DataBlocks[];
+GTChunkDat2 Dat2Blocks[];
+```
+
+# Layer (node) Types
+
+| Name              | ID                  | Description                    |
+| ----------------- | ------------------- | ------------------------------ |
+| GTChunkRoot       | `0x000400` (262144) | Base node for the gtchunk data |
+| GTChunkLod        | `0x010400` (262145) | Lod data ??                    |
+| GTChunkSubChunk   | `0x020400` (262146) |                                |
+| TerrainChunk      | `0x040100` (262400) |                                |
+| CollisionGeometry | `0x040101` (262401) |                                |
+
 ## 010 Editor Templates
 
 - [gtchunk.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/gtchunk.bt)
