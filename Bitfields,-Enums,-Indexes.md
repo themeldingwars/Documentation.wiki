@@ -13,3 +13,4 @@
 * [[Attachment Role]]
 * [[XP Reward Types]]
 * [[CAIS State]]
+* [[Zone Types]]
