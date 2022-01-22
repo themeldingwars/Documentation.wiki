@@ -11,4 +11,5 @@ Documentation for a specific tool can be found in the tools' own wiki pages, but
 - [[Notes]]
 - [[Formats]]
 - [[Protocols]]
+- [[Settings]]
 - [[Tools]]
