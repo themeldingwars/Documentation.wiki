@@ -16,8 +16,8 @@ GUIFolder = "" ; (string) "<absolute_path>\Firefall\system\gui"
 
 [General]
 ;AwesomiumLog = false ; (bool)
-;BGPMA = ""
-;BGColor = ""
+;BGPMA = "" ; (string)
+;BGColor = "" ; (string) (hex)
 ;Background = "" ; (string) Path to background image file
 Skin = "human_skin.xml" ; (string)
 ;PngDumpPath = "" ; (string)
