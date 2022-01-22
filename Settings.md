@@ -2,3 +2,4 @@
 * [[gpk.ini]]
 * [[hotfix.ini]]
 * [[preview.ini]]
+* [[gcconfig.ini]]
