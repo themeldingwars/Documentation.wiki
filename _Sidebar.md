@@ -24,6 +24,7 @@
     - [[gpk.ini]]
     - [[hotfix.ini]]
     - [[preview.ini]]
+    - [[gcconfig.ini]]
 - [[Tools]]
     - [[Audio|Tools#audio]]
     - [[Gameplay|Tools#gameplay]]
