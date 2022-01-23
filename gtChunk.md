@@ -10,9 +10,6 @@ Load order of chunk from client:
 - **<MOPP listed had something incorrect>** Error while loading MOPP data: <string>
 - ...chunk loading succeeded.
 
-Chunks have a maximum bounds size. Unsure of what exactly that size is though. When a chunk exceeds the maximum bounds the following error is returned.
-Chunk <integer (%i)>_<sequential integer (%04i)>_<sequential integer (%04i)> exceeds maximum bounds size. Please run Scene Validator in Forge!
-
 A Chunk is made up of node layers and those nodes can have sub layers. Some nodes are compressed as well.
 
 # GTChunk Format
