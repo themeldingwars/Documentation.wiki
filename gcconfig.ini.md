@@ -11,7 +11,7 @@ Below you'll find an INI file with to our knowledge all the possible options. Th
 Language = "en" ; (string)
 
 [Paths]
-GUIFolder = "" ; (string) "<absolute_path>\Firefall\system\gui"
+GUIFolder = "..\gui" ; (string) Relative path from binary to "Firefall\system\gui"
 ;AwesomiumLocal = "" ; (string)
 
 [General]
