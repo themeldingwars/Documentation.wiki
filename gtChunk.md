@@ -26,12 +26,12 @@ The blocks represent chunk data at different levels of detail.
 Chunks have 5 levels of detail.
 The levels of detail range from 0 to 4 with 0 being the lowest and 4 being the highest.
 
-For each level of detail, the chunk format contains 1 "shared" block of data and multiple additional "sub chunks" of data.
+For each level of detail, the chunk format contains 1 "shared" block of data and multiple additional "SubChunks" of data.
 Think of the area of the chunk as segmented into several smaller parts.
-At the highest level of detail, the chunk is made up out of 64 sub chunks.
+At the highest level of detail, the chunk is made up out of 64 SubChunks.
 As the level of detail decreases, at lower level of detail fewer such partitions are made.
 
-As you traverse the game world, the game will dynamically load and replace chunks and sub chunks based on your distance and their bounding boxes.
+As you traverse the game world, the game will dynamically load and replace chunks and SubChunks based on your distance and their bounding boxes.
 Some of the data within the blocks can therefore be presumed to have reference ids that help the game client figure out how to replace certain sub parts of data as it loads in more or less detailed versions.
 
 The level of detail partitions are as follows:
@@ -56,8 +56,8 @@ At LOD 4, SubChunks are referred to in the following way in-game, with 0x0 repre
 | 1 | 0x1 | 1x1 | 2x1 | 3x1 | 4x1 | 5x1 | 6x1 | 7x1 |
 | 0 | 0x0 | 1x0 | 2x0 | 3x0 | 4x0 | 5x0 | 6x0 | 7x0 |
 
-The data blocks are compressed, the shared blocks using Deflate and the sub chunk blocks using LZMA.
-This is indicated with the shared blocks using "DATA" as the magic and the sub chunk blocks using "DAT2".
+The data blocks are compressed, the shared blocks using Deflate and the SubChunk blocks using LZMA.
+This is indicated with the shared blocks using "DATA" as the magic and the SubChunk blocks using "DAT2".
 
 Within the data blocks are layer/nodes parsed in the same manner as the root/index and zone layer, described in the next section.
 
@@ -160,14 +160,26 @@ Within the data blocks are layer/nodes parsed in the same manner as the root/ind
 </details>
 
 # Layer (node) Types
+## Index / Root
+The following nodes only occur at the top of the file and describe where to find the rest of the data.
+| Name              | ID                  | Parent            | Description                    |
+| ----------------- | ------------------- | ----------------- | ------------------------------ |
+| GTChunkRoot       | `0x000400` (262144) |                   | Root node of the index.         |
+| GTChunkLod        | `0x010400` (262145) | GTChunkRoot       | Represents a LOD, contains offset and size for Shared Data.  |
+| GTChunkSubChunk   | `0x020400` (262146) | GTChunkLod        | Represents a SubChunk, contains its offset, size and bounds. |
 
-| Name              | ID                  | Description                    |
-| ----------------- | ------------------- | ------------------------------ |
-| GTChunkRoot       | `0x000400` (262144) | Base node for the gtchunk data |
-| GTChunkLod        | `0x010400` (262145) | Lod data ??                    |
-| GTChunkSubChunk   | `0x020400` (262146) |                                |
-| TerrainChunk      | `0x040100` (262400) |                                |
-| CollisionGeometry | `0x040101` (262401) |                                |
+## Data
+The following nodes occur as part of the data blocks.
+| Name               | ID                  | Description                    |
+| ------------------ | ------------------- | ------------------------------ |
+| TerrainChunk       | `0x040100` (262400) | Contains child nodes for the visual representation of the base terrain. |
+| CollisionGeometry  | `0x040101` (262401) | Only appears on LOD 3. Collision data for terrain and static objects. One node per SubChunk. |
+| CollisionGeometry3 | `0x040103` (262403) | Only appears on LOD 3. Additional collision data, possibly for invisible blockers. |
+| CollisionGeometry2 | `0x040105` (262405) | Only appears on LOD 3. Additional collision data, for water volumes and maybe more. |
+| Props              | `0x040200` (262656) | Contains child nodes for additional elements to add such as lights, particle effects, audio, statically placed monster models, etc.  |
+| WaterObjectChunk   | `0x040208` (262664) | Visual representation of certain water elements local to the chunk. |
+| GeometryTree       | `0x040210` (262672) | Visual representation of static objects. Data within the nodes is split into 64 segments representing the full chunk area. At low LOD a single node will contain all segments while at higher LOD the nodes are split out over the SubChunks only containing their respective segments. |
+
 
 ## 010 Editor Templates
 
