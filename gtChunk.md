@@ -56,6 +56,108 @@ At LOD 4, SubChunks are referred to in the following way in-game, with 0x0 repre
 | 1 | 0x1 | 1x1 | 2x1 | 3x1 | 4x1 | 5x1 | 6x1 | 7x1 |
 | 0 | 0x0 | 1x0 | 2x0 | 3x0 | 4x0 | 5x0 | 6x0 | 7x0 |
 
+The data blocks are compressed, the shared blocks using Deflate and the sub chunk blocks using LZMA.
+This is indicated with the shared blocks using "DATA" as the magic and the sub chunk blocks using "DAT2".
+
+Within the data blocks are layer/nodes parsed in the same manner as the root/index and zone layer, described in the next section.
+
+<details>
+  <summary>Although ultimately the index lists the data offsets, the chunks all store the data in the following order: </summary>
+  
+  | Data                    |
+  | ----------------------- |
+  | Root/Index              |
+  | LOD-0 Shared Data       |
+  | LOD-0 SubChunk 0x0 Data |
+  | LOD-1 Shared Data       |
+  | LOD-1 SubChunk 0x0 Data |
+  | LOD-2 Shared Data       |
+  | LOD-2 SubChunk 0x0 Data |
+  | LOD-2 SubChunk 1x0 Data |
+  | LOD-2 SubChunk 0x1 Data |
+  | LOD-2 SubChunk 1x1 Data |
+  | LOD-3 SubChunk 0x0 Data |
+  | LOD-3 SubChunk 1x0 Data |
+  | LOD-3 SubChunk 2x0 Data |
+  | LOD-3 SubChunk 3x0 Data |
+  | LOD-3 SubChunk 0x1 Data |
+  | LOD-3 SubChunk 1x1 Data |
+  | LOD-3 SubChunk 2x1 Data |
+  | LOD-3 SubChunk 3x1 Data |
+  | LOD-3 SubChunk 0x2 Data |
+  | LOD-3 SubChunk 1x2 Data |
+  | LOD-3 SubChunk 2x2 Data |
+  | LOD-3 SubChunk 3x2 Data |
+  | LOD-3 SubChunk 0x3 Data |
+  | LOD-3 SubChunk 1x3 Data |
+  | LOD-3 SubChunk 2x3 Data |
+  | LOD-3 SubChunk 3x3 Data |
+  | LOD-4 Shared Data       |
+  | LOD-4 SubChunk 0x0 Data |
+  | LOD-4 SubChunk 1x0 Data |
+  | LOD-4 SubChunk 2x0 Data |
+  | LOD-4 SubChunk 3x0 Data |
+  | LOD-4 SubChunk 4x0 Data |
+  | LOD-4 SubChunk 5x0 Data |
+  | LOD-4 SubChunk 6x0 Data |
+  | LOD-4 SubChunk 7x0 Data |
+  | LOD-4 SubChunk 0x1 Data |
+  | LOD-4 SubChunk 1x1 Data |
+  | LOD-4 SubChunk 2x1 Data |
+  | LOD-4 SubChunk 3x1 Data |
+  | LOD-4 SubChunk 4x1 Data |
+  | LOD-4 SubChunk 5x1 Data |
+  | LOD-4 SubChunk 6x1 Data |
+  | LOD-4 SubChunk 7x1 Data |
+  | LOD-4 SubChunk 0x2 Data |
+  | LOD-4 SubChunk 1x2 Data |
+  | LOD-4 SubChunk 2x2 Data |
+  | LOD-4 SubChunk 3x2 Data |
+  | LOD-4 SubChunk 4x2 Data |
+  | LOD-4 SubChunk 5x2 Data |
+  | LOD-4 SubChunk 6x2 Data |
+  | LOD-4 SubChunk 7x2 Data |
+  | LOD-4 SubChunk 0x3 Data |
+  | LOD-4 SubChunk 1x3 Data |
+  | LOD-4 SubChunk 2x3 Data |
+  | LOD-4 SubChunk 3x3 Data |
+  | LOD-4 SubChunk 4x3 Data |
+  | LOD-4 SubChunk 5x3 Data |
+  | LOD-4 SubChunk 6x3 Data |
+  | LOD-4 SubChunk 7x3 Data |
+  | LOD-4 SubChunk 0x4 Data |
+  | LOD-4 SubChunk 1x4 Data |
+  | LOD-4 SubChunk 2x4 Data |
+  | LOD-4 SubChunk 3x4 Data |
+  | LOD-4 SubChunk 4x4 Data |
+  | LOD-4 SubChunk 5x4 Data |
+  | LOD-4 SubChunk 6x4 Data |
+  | LOD-4 SubChunk 7x4 Data |
+  | LOD-4 SubChunk 0x5 Data |
+  | LOD-4 SubChunk 1x5 Data |
+  | LOD-4 SubChunk 2x5 Data |
+  | LOD-4 SubChunk 3x5 Data |
+  | LOD-4 SubChunk 4x5 Data |
+  | LOD-4 SubChunk 5x5 Data |
+  | LOD-4 SubChunk 6x5 Data |
+  | LOD-4 SubChunk 7x5 Data |
+  | LOD-4 SubChunk 0x6 Data |
+  | LOD-4 SubChunk 1x6 Data |
+  | LOD-4 SubChunk 2x6 Data |
+  | LOD-4 SubChunk 3x6 Data |
+  | LOD-4 SubChunk 4x6 Data |
+  | LOD-4 SubChunk 5x6 Data |
+  | LOD-4 SubChunk 6x6 Data |
+  | LOD-4 SubChunk 7x6 Data |
+  | LOD-4 SubChunk 0x7 Data |
+  | LOD-4 SubChunk 1x7 Data |
+  | LOD-4 SubChunk 2x7 Data |
+  | LOD-4 SubChunk 3x7 Data |
+  | LOD-4 SubChunk 4x7 Data |
+  | LOD-4 SubChunk 5x7 Data |
+  | LOD-4 SubChunk 6x7 Data |
+  | LOD-4 SubChunk 7x7 Data |
+</details>
 
 # Layer (node) Types
 
