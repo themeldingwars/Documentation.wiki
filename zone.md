@@ -54,16 +54,15 @@ Hence the type of layer represented by a node id may need to take the parent lay
 
 # Layer (node) Types
 
-| Name               | ID                 | Description                                                    |
-| ------------------ | ------------------ | :------------------------------------------------------------- |
-| Root               | `0x30000` (196608) | Base layer                                                     |
-| SkyboxRecord       | `0x20000` (196608) | Skybox Record                                                  |
-| DefaultEnviroment  | `0x20100` (131328) | Default Environment                                             |
-| EnviromentPropData | `0x50001` (327681) | Environment Prop Data                                           |
-| ChunkRefParent     | `0x20400` (132096) | Parent layer for the chunk references                          |
-| ChunkRef           | `0x10100` (65792)  | A reference to a gtchunk                                       |
-| ChunkRef2          | `0x10101` (65793)  | A reference to a gtchunk                                       |
-| ChunkZoneRange     | `0x10000` (65536)  | References the zones cube face record used in the chunks names |
+| Name                     | ID                 | Description                                                    |
+| ------------------------ | ------------------ | :------------------------------------------------------------- |
+| ZONE                     | `0x30000` (196608) | Root layer                                                     |
+| ZONE_SKYBOX              | `0x20000` (196608) | Skybox Record                                                  |
+| ZONE_DEFAULT_ENVIRONMENT | `0x20100` (131328) | Default Environment                                            |
+| ZONE_CHUNK_INFO          | `0x20400` (132096) | Parent layer for the chunk references                          |
+| CHUNK_INFO_REF           | `0x10100` (65792)  | A reference to a gtchunk                                       |
+| CHUNK_INFO_REF2          | `0x10101` (65793)  | A reference to a gtchunk                                       |
+| CHUNK_INFO_RANGE         | `0x10000` (65536)  | References the zones cube face record used in the chunks names |
 
 ## 010 Editor Template
 
