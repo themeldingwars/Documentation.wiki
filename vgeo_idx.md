@@ -3,7 +3,7 @@ Virtual Geometry Index
 The `static.vgeo_idx` file is an index coupled to the `static.vgeo` file, and is needed to parse the data.
 This `static.vgeo` data is used to render geometry data for the `.gtchunks`.
 
-The `static.geo` data consists of vertices, sectioned into pages.
+The `static.vgeo` data consists of vertices, sectioned into pages.
 Each page can contain up to 2048 vertices.
 
 Two versions of these files are known, distinguished by the `version` in the `static.vgeo_idx` header.
