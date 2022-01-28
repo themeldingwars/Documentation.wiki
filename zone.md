@@ -68,6 +68,7 @@ Hence the type of layer represented by a node id may need to take the parent lay
 ## 010 Editor Template
 
 - [zone.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/zone.bt)
+- [_common_gtlayer.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/_common_gtlayer.bt)
 
 ## Implementations
 
