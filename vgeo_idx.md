@@ -12,7 +12,7 @@ The main difference between that in version 3, data in `static.vgeo` is compress
 This results in the `static.vgeo_idx` containing some additional data.
 
 To parse a page from version 1, use the `static.vgeo_idx` to jump to its offset, then parse 27 bytes per vert as specified by the number of verts in the index.
-To parse a page from version 3, after jumping to the offset, use the sectionSize to slice out the data of the page. Read the first byte to determine size per vert (0 => 23, 1 => 27). Then decompress the remaining data with LZMA, calculating the output size as the number of verts specified in the index multiplied by the size per vert. Finally, parse the decompressed data as verts of the given size, and use the set bits of vertIndexBitfield to determine the index of each vert.
+To parse a page from version 3, after jumping to the `startOffset`, use the `sectionSize` to slice out the data of the page. Read the first byte to determine size per vert (0 => 23, 1 => 27). Then decompress the remaining data with LZMA, calculating the output size as the `numVerts` specified in the index multiplied by the size per vert. Finally, parse the decompressed data as verts of the given size, and use the set bits of `vertIndexBitfield` to determine the index of each vert.
 
 
 ## 010 Editor Template
