@@ -165,8 +165,8 @@ The following nodes only occur at the top of the file and describe where to find
 | Name              | ID                  | Parent            | Description                    |
 | ----------------- | ------------------- | ----------------- | ------------------------------ |
 | CHUNK             | `0x000400` (262144) |                   | Root node of the index.         |
-| CHUNK_LOD         | `0x010400` (262145) | GTChunkRoot       | Represents a LOD, contains offset and size for Shared Data.  |
-| CHUNK_SUBCHUNK    | `0x020400` (262146) | GTChunkLod        | Represents a SubChunk, contains its offset, size and bounds. |
+| CHUNK_LOD         | `0x010400` (262145) | CHUNK             | Represents a LOD, contains offset and size for Shared Data.  |
+| CHUNK_SUBCHUNK    | `0x020400` (262146) | CHUNK_LOD         | Represents a SubChunk, contains its offset, size and bounds. |
 
 ## Data
 The following nodes occur as part of the data blocks.
