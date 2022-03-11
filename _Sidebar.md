@@ -19,6 +19,7 @@
     - [[Game Server Protocol Overview]]
     - [[Matrix Connection Test Step Through|Matrix-Connection-Test]]
     - [[Packets]]
+    - [[Networked Views|Views,-Updates-and-Keyframes]]
 - [[Settings]]
     - [[firefall.ini]]
     - [[gpk.ini]]
