@@ -2,6 +2,7 @@
 A ``View`` is a collection of namespaces networked variables from the server.<br>
 A ``Controller`` is much the same but present on the client that owns that entity, and allows that client to send commands to the server about it.
 
+##
 The state in views are variables reffed to as ``ShadowFields``, these are replicated down from the server to the client in ``Keyframe`` or ``Update`` messages.
 
 A view can have up to `128`, ``ShadowFields``, the range `-1` to `-128` are reserved to unset nullable fields.<br>
