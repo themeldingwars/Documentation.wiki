@@ -12,7 +12,7 @@ But if an update comes in for ShadowField `-20` then the ShadowField `20` should
 ## View Update Types
 There are 2 ways to update a views state.
 
-### Keyframe
+### Keyframe (msg id: 3 or 4)
 A keyframe update is a heavy weight way to update alot of a views state at once.</br>
 This message has an array of bits that denote what nullable fields are included in the message or not.</br>
 This bit field is at the start of the message.</br>
@@ -20,7 +20,7 @@ The bits are in order of the nullable fields, this is separate to the shadow fie
 
 TODO: Example
 
-### Update
+### Update (msg id 1)
 An update message is a more light weight way to update view state if only a few values need to be changed.
 
 In this message each field is prefixed with a byte id, this is the ``ShadowField`` index.
