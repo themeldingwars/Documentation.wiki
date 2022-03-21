@@ -24,3 +24,7 @@ TODO: Example
 An update message is a more light weight way to update view state if only a few values need to be changed.
 
 In this message each field is prefixed with a byte id, this is the ``ShadowField`` index.
+
+
+# Notes
+* Keyframes per entity can be rate limited to 1 every 3 seconds
