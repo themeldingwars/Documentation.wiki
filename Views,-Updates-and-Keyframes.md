@@ -18,6 +18,8 @@ This message has an array of bits that denote what nullable fields are included 
 This bit field is at the start of the message.</br>
 The bits are in order of the nullable fields, this is separate to the shadow field number.
 
+Keyframes for a controller sent to the client will be prefixed with a ulong of the account id.
+
 TODO: Example
 
 ### Update (msg id 1)
