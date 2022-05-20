@@ -1,6 +1,13 @@
 # Authentication
 
-For web calls to the backend the Firefall client has setup a custom protocol for authenticating with the server. During Beta some people quickly figured out how the authentication worked (Auth v1) and could thus send requests without needing the client. As a counter measure, Red 5 Studios changed the protocol slightly (Auth v2) and it's still not fully clear how the new method works.
+For web calls to the backend the Firefall client has setup a custom protocol for authenticating with the server. During Beta some people quickly figured out how the authentication worked (Auth v1) and could thus send requests without needing the client. As a counter measure, Red 5 Studios changed the protocol slightly (Auth v2) and it's since also been figured out.
+
+
+## Auth v2
+
+The authentication works the same way, except that it uses a different secret and re-hashes the payload 200 times.
+FauFau has an implementation for it: [Auth.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Net/Web/Auth.cs)
+
 
 ## Auth v1
 
@@ -156,7 +163,3 @@ function GenerateToken(secret, req_string)
 console.log(GenerateToken('c9c6eb583bd91d7d923084b2fe57c790a7a30203','ver=1&tc=1464664242&nonce=0000295c00007084&uid=d8wP5gy2K%2BrsJYAi8PKf%2BJq4Bv8%3D&host=DUMPTRUCK&path=&hbody=da39a3ee5e6b4b0d3255bfef95601890afd80709'));
 console.log('Red5 669d417a26d056693a63f3c63437be717febb615 ver=1&tc=1464664242&nonce=0000295c00007084&uid=d8wP5gy2K%2BrsJYAi8PKf%2BJq4Bv8%3D&host=DUMPTRUCK&path=&hbody=da39a3ee5e6b4b0d3255bfef95601890afd80709'');
 ```
-
-## Auth v2
-
-As far as we can tell, the authentication works the same way, but there's an additional token, which seems to be a hash of some other data not yet identified.
