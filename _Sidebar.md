@@ -8,6 +8,7 @@
     - [[CodingLibs]]
     - [[SDB Table Contents]]
     - [[Bitfields, Enums, Indexes]]
+    - [[Aptitude]]
 - [[Formats]]
     - [[Animation|Formats#animation]]
     - [[Audio|Formats#audio]]
