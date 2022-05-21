@@ -1,6 +1,3 @@
-
-# Aptitude
-
 ## Overview
 Aptitude appears to be the name of the ability system of the game.
 
