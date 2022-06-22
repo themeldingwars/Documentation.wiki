@@ -3,7 +3,7 @@ Virtual texture index
 ## 010 Editor Templates
 
 - [vtex_idx.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/vtex_idx.bt)
-- [vtex_idx.lodMap.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/vtex_idx.lodMap.bt)
+- [vtex_idx.tileInfo.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/vtex_idx.tileInfo.bt)
 
 ## Image Info Hashes
 
