@@ -22,7 +22,7 @@
 
 ## Dynamic Flags
 ```
-2^0: "is_bound"
-2^1: "unk_0x02"
-2^2: "is_equipped"
+2^0: is_bound
+2^1: unk_0x02
+2^2: is_equipped
 ```
