@@ -1,20 +1,20 @@
 ```
-  ["is_tradable"]: 0x01,
-  ["is_mailable"]: 0x02,
-  ["hidden"]: 0x04,
-  ["unk_0x08"]: 0x08, // ?
-  ["resource"]: 0x10,
-  ["no_persist"]: 0x20,
-  ["cached"]: 0x40,
-  ["is_permanent"]: 0x80,
-  ["unk_0x100"]: 0x100, // maybe "is_consumable" or "is_deletable"
-  ["unk_0x200"]: 0x200, // Crystite (sdb_id 10) is the only item with this set
-  ["unk_0x400"]: 0x400, // maybe developer only or something
-  ["unk_0x800"]: 0x800, // maybe deprecated / unobtainable or broken
-  ["unk_0x1000"]: 0x1000, // maybe "is_stackable"
-  ["unlimited"]: 0x2000,
-  ["is_salvageable"]: 0x4000,
-  ["is_fancy_named"]: 0x8000,
-  ["is_pvp"]: 0x10000,
-  ["unk_0x20000"]: 0x20000, // mostly pvp/regulation gear?
+2^0:  is_tradable,
+2^1:  is_mailable,
+2^2:  hidden,
+2^3:  unk_0x08, // ?
+2^4:  resource,
+2^5:  no_persist,
+2^6:  cached,
+2^7:  is_permanent,
+2^8:  unk_0x100, // maybe "is_consumable" or "is_deletable"
+2^9:  unk_0x200, // Crystite (sdb_id 10) is the only item with this set
+2^10: unk_0x400, // maybe developer only or something
+2^11: unk_0x800, // maybe deprecated / unobtainable or broken
+2^12: unk_0x1000, // maybe "is_stackable"
+2^13: unlimited,
+2^14: is_salvageable,
+2^15: is_fancy_named,
+2^16: is_pvp,
+2^17: unk_0x20000, // mostly pvp/regulation gear?
 ```
