@@ -1,3 +1,4 @@
+## Static Flags
 ```
 2^0:  is_tradable,
 2^1:  is_mailable,
@@ -17,4 +18,11 @@
 2^15: is_fancy_named,
 2^16: is_pvp,
 2^17: unk_0x20000, // mostly pvp/regulation gear?
+```
+
+## Dynamic Flags
+```
+2^0: "is_bound"
+2^1: "unk_0x02"
+2^2: "is_equipped"
 ```
