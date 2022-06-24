@@ -1,8 +1,8 @@
 ```
-  ["None"]: 0,
-  ["Driver"]: 1,
-  ["ActivePassenger"]: 3,
-  ["PassivePassenger"]:  4,
-  ["Turret"]: 5,
-  // ["not_a_role"]: // Other values
+0: None
+1: Driver
+3: ActivePassenger
+4: PassivePassenger
+5: Turret
+else: not_a_role
 ```
