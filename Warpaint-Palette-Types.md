@@ -11,4 +11,6 @@
 0x09: "eye"
 0x0a: "weapon_a_extra"
 0x0b: "weapon_b_extra"
+other: "unknown_i"
 ```
+This is how the client represents the type field for palettes from the visuals block.
