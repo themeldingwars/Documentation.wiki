@@ -15,3 +15,4 @@
 * [[CAIS State]]
 * [[Zone Types]]
 * [[Monster Visual Option Types]]
+* [[Inventory Types]]
