@@ -8,6 +8,7 @@
 * [[Combat Flags]]
 * [[CAIS State]]
 * [[Monster Visual Option Types]]
+* [[Ability Slots]]
 
 ## Items
 * [[Item Types]]
