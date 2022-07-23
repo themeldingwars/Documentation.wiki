@@ -13,9 +13,12 @@
 * [[Item Types]]
 * [[Item Flags]]
 * [[Inventory Types]]
+
+## Warpaints
 * [[Warpaint Palette Types]]
 * [[Warpaint Palette Type Flags]]
 * [[Warpaint Palette Display Flags]]
+* [[Warpaint Pattern Usage]]
 
 ## Other
 * [[Chat Channels]]
