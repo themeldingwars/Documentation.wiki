@@ -19,6 +19,7 @@
 * [[Warpaint Palette Type Flags]]
 * [[Warpaint Palette Display Flags]]
 * [[Warpaint Pattern Usage]]
+* [[Loadout Visual Types]]
 
 ## Other
 * [[Chat Channels]]
