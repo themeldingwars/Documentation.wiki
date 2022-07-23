@@ -12,8 +12,10 @@
 ## Items
 * [[Item Types]]
 * [[Item Flags]]
-* [[Warpaint Palette Types]]
 * [[Inventory Types]]
+* [[Warpaint Palette Types]]
+* [[Warpaint Palette Type Flags]]
+* [[Warpaint Palette Display Flags]]
 
 ## Other
 * [[Chat Channels]]
