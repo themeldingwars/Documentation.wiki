@@ -1,18 +1,23 @@
+## Character
 * [[Character Permissions]]
 * [[Character Staff Flags]]
 * [[Character State]]
 * [[Character Movestate]]
 * [[Races]]
-* [[Chat Channels]]
+* [[Attachment Role]]
+* [[Combat Flags]]
+* [[CAIS State]]
+* [[Monster Visual Option Types]]
+
+## Items
 * [[Item Types]]
+* [[Item Flags]]
+* [[Warpaint Palette Types]]
+* [[Inventory Types]]
+
+## Other
+* [[Chat Channels]]
 * [[Terminal Types]]
 * [[Interaction Types]]
-* [[Combat Flags]]
-* [[Warpaint Palette Types]]
-* [[Item Flags]]
-* [[Attachment Role]]
 * [[XP Reward Types]]
-* [[CAIS State]]
 * [[Zone Types]]
-* [[Monster Visual Option Types]]
-* [[Inventory Types]]
