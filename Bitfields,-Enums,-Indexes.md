@@ -24,6 +24,7 @@
 
 ## Other
 * [[Chat Channels]]
+* [[Chat Party Member State]]
 * [[Terminal Types]]
 * [[Interaction Types]]
 * [[XP Reward Types]]
