@@ -6,7 +6,7 @@
     - [[netlib]]
     - [[URLs]]
     - [[CodingLibs]]
-    - [[SDB Table Contents]]
+    - [[Local Assets]]
     - [[Bitfields, Enums, Indexes]]
 - [[Formats]]
     - [[Animation|Formats#animation]]
