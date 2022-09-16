@@ -175,15 +175,15 @@ The following nodes occur as part of the data blocks.
 | CHUNK_COLLISION2   | `0x040105` (262405) | Only appears on LOD 3. Additional collision data, for water volumes and maybe more. |
 | CHUNK_PROP         | `0x040200` (262656) | Contains child nodes for additional elements to add such as lights, particle effects, audio, statically placed monster models, etc.  |
 | CHUNK_WATER        | `0x040208` (262664) | Visual representation of certain water elements local to the chunk. |
-| CHUNK_GEOMETRY     | `0x040210` (262672) | Visual representation of static objects. Data within the nodes is split into 64 segments representing the full chunk area. At low LOD a single node will contain all segments while at higher LOD the nodes are split out over the SubChunks only containing their respective segments. |
-| CHUNK_GEOMETRY2     | `0x40203` (262659) | Like CHUNK_GEOMETRY with some minor differences |
+| [[CHUNK_GEOMETRY]]     | `0x040210` (262672) | Visual representation of static objects. Data within the nodes is split into 64 segments representing the full chunk area. At low LOD a single node will contain all segments while at higher LOD the nodes are split out over the SubChunks only containing their respective segments. |
+| [CHUNK_GEOMETRY2](../CHUNK_GEOMETRY) | `0x40203` (262659) | Like CHUNK_GEOMETRY with some minor differences |
 
-## 010 Editor Templates
+# 010 Editor Templates
 
 - [gtchunk.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/gtchunk.bt)
 - [gtchunk.payload.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/gtchunk.payload.bt)
 - [_common_gtlayer.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/_common_gtlayer.bt)
 
-## Implementations
+# Implementations
 
 - Reader and Writer have been implemented in FauFau: [GtChunk.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/GtChunk.cs)
