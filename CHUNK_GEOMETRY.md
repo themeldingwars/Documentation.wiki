@@ -1,5 +1,3 @@
-# CHUNK_GEOMETRY Layer
-
 The CHUNK_GEOMETRY (0x040210) and the slightly different CHUNK_GEOMETRY2 (0x40203) nodes contain the visual data for static objects in the chunk.
 
 Parsing for these nodes is available here: https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/_common_gtlayer.bt#L708
