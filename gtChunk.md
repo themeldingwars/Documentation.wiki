@@ -176,7 +176,7 @@ The following nodes occur as part of the data blocks.
 | CHUNK_PROP         | `0x040200` (262656) | Contains child nodes for additional elements to add such as lights, particle effects, audio, statically placed monster models, etc.  |
 | CHUNK_WATER        | `0x040208` (262664) | Visual representation of certain water elements local to the chunk. |
 | [[CHUNK_GEOMETRY]]     | `0x040210` (262672) | Visual representation of static objects. Data within the nodes is split into 64 segments representing the full chunk area. At low LOD a single node will contain all segments while at higher LOD the nodes are split out over the SubChunks only containing their respective segments. |
-| [CHUNK_GEOMETRY2](../CHUNK_GEOMETRY) | `0x40203` (262659) | Like CHUNK_GEOMETRY with some minor differences |
+| [CHUNK_GEOMETRY2](https://github.com/themeldingwars/Documentation/wiki/CHUNK_GEOMETRY) | `0x40203` (262659) | Like CHUNK_GEOMETRY with some minor differences |
 
 # 010 Editor Templates
 
