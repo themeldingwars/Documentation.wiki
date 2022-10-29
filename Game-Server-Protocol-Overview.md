@@ -27,7 +27,7 @@ The initial steps are done over HTTPS to a web server.
 ## Zone Selection
 
 The key bit in the response is the ``matrix_url`` field. 
-It is the IPV4 Address which the game client will now start sending packets to via ``UDP`` on port ``25000``
+It contains the IPV4 Address which the game client will now start sending packets to via ``UDP`` on port ``25000``
 
 **Note: We have a simple test web API up for local server testing at https://indev.themeldingwars.com . This server just returns an Oracle ticket pointed to 127.0.0.1:25000**
 
