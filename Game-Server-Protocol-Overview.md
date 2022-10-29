@@ -1,8 +1,10 @@
-Ok so this is to be a semi brief overview of the networking protocol and related systems as we currently under stand them.
+Ok so this is to be a semi brief overview of the networking protocol and related systems as we currently understand them.
 
 # Login and Zone Selection
 
 This will just be a brief overview of this part, there is more to this that can be covered later.
+
+## Login
 
 The initial steps are done over HTTPS to a web server.
 * User sends a log in request with user name / password
@@ -22,22 +24,32 @@ The initial steps are done over HTTPS to a web server.
 "country": "GB"
 ```
 
-The key bit here is the ``matrix_url`` this is the ip that the game client will now start sending packets to over UDP on port ``25000``
+## Zone Selection
 
-**Note: We have a simple test web API up for local server testing at https://indev.themeldingwars.com this server just returns an Oracle ticket pointed to 127.0.0.1:25000**
+The key bit in the response is the ``matrix_url`` field. 
+It is the IPV4 Address which the game client will now start sending packets to via ``UDP`` on port ``25000``
 
-To use open your Firefall.ini in the games install and add
+**Note: We have a simple test web API up for local server testing at https://indev.themeldingwars.com . This server just returns an Oracle ticket pointed to 127.0.0.1:25000**
+
+To use it, open your Firefall.ini in the games install and add
 ```
 [Config]
 OperatorHost= "indev.themeldingwars.com"
 ```
 
 # Game Server Connection
-The data is in ``Big Endian``
+
+The following sections describe how the connection to the game server is established and how it is utilized (eg. Channels, see more of that below).
+
+## Endianness
+
+Data sent to and received from the game server is ``Big Endian``.
+Knowledge of this is crucial to correctly send and interpret datagrams, but more so to correctly interpret captured datagrams, which will not be covered here though.
 
 ## Handshake
-Now that the client knows where to connect it has to establish a connection with that game server.
-This is all done over UDP and the game uses a custom networking protocol over UDP for reliability when it is deemed necessary. 
+Having received an IPV4 address to connect to, the client goes ahead and establishes a ``UDP`` based connection using port ``25000``.
+On this connection, client and server communicate through a custom protocol which requires a handshake after the connection was established.
+
 The command format for these handshake messages is:
 ```cpp
 [uint]         [char[4]] 
@@ -737,7 +749,8 @@ Channel 3 is much like channel 2 but unreliable.
 
 
 # Todos and whats next:
-* Verify some of the assumptions that are made above.
+* Verify some of the assumptions that are made above, including:
+ * ``matrix_url`` always specifies an IPV4 address and not a legitimate url
 * Iron out some of the smaller details, eg handling droped packets.
 * Finish libary for handling the low level protocol stuff so we can focus on the packet contents and have a good framework for writing parsers for them.
 * Documentation for for those packet formats.
