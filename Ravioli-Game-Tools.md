@@ -46,8 +46,8 @@ To dig more into the contents of a bank file the RScanner.exe application can be
 
 ## Download
 
-- [Ravioli Game Tools v2.10](http://www.scampers.org/steve/sms/other/RavioliGameTools_v2.10.zip) [5.0 MiB]
+- [Ravioli Game Tools v2.10](https://www.scampers.org/steve/sms/other/RavioliGameTools_v2.10.zip) [5.0 MiB]
 
 ## References
 
-- [Website](http://www.scampers.org/steve/sms/other.htm#ravioli)
+- [Website](https://www.scampers.org/steve/sms/other.htm#ravioli)
