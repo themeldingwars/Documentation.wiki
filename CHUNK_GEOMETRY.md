@@ -62,7 +62,7 @@ uint numVerts
 uint unk10
 ```
 
-For each of the Lz77 compressed blocks, there is a num value describe how many entries you'll find in the data, and the compressed size.
+For each of the Lz77 compressed blocks, there is a num value indicating how many entries you'll find in the data, and the compressed size.
 For the `repeatIndex` only, there is an additional ushort to parse before the compressed data, which is an offset value needed after decompression.
 ```
 uint num
@@ -73,7 +73,7 @@ byte[size] compressedData
 ## Unpacking the lz77 data
 The game uses the "FastLZ" algorithm for the lz77 compression. You need to use a matching implementation to get the correct output.
 After decompressing, some operations need to be performed to get the data to the correct state.
-Bbelow is some code to showcase how to prepare the data:
+Below is some code to showcase how to prepare the data:
 
 ### UniqueIndex
 ```js
@@ -155,17 +155,17 @@ function parseGTLz77_TriStripIndex (lz77_data_5, lz77_num_5_repTblNum) {
 ## Putting it together
 
 The data can be summarized like this:
-1. The repTable gives instructions on how to form triangles in a tripstrip format. Each entry is 1 byte that describes how to form the triangle in the strip sequence. This means you need verts to form the triangle.
-2. vertIndex contains as many entries as there are verts neccessary to complete the repTable. Each entry is 1 byte that describes whether the vert comes from the uniqueIndex or through the repeatIndex.
-3. uniqueIndex and transformIndex will have the same number of entries and are used jointly. UniqueIndex is a uint value that references a vert in the VG data. At the same index in the transformIndex, you find a byte value that indexes into the transforms array, selecting the transform matrix to apply to this vert data.
+1. The repTable gives instructions on how to form triangles in a tristrip format. Each entry is 1 byte that describes how to form the triangle in the strip sequence. This means you need verts to form the triangle.
+2. vertIndex contains as many entries as there are verts necessary to complete the repTable. Each entry is 1 byte that describes whether the vert comes from the uniqueIndex or through the repeatIndex.
+3. uniqueIndex and transformIndex will have the same number of entries and are used jointly. The uniqueIndex entry is a uint value that references a vert in the VG data. At the same index in the transformIndex, you find a byte value that indexes into the transforms array, selecting the transform matrix to apply to this vert data.
 4. repeatIndex references verts in the unique/transformIndex.
 
 A simple approach to get started would be to first process and prepare all vertices in a single array, and then process each instruction from the repTable to produce the appropriate indices.
 
 To do this, the process would be as follows:
-1. Itterate the `uniqueIndex` with an index pointer `i`, and fetch the referenced vert data from the VG file using the page and vert index. Use the same `i` in `transformIndex` to find the `transform` to apply to the vert. 
-3. Itterate the `vertIndex`  with an index pointer `i` whilst also keeping two index pointers into `uniqueIndex` and `repeatIndex`. When the `vertIndex[i]` value is `1`, retrieve vert data from `uniqueIndex` and increment the respective pointer. When the `vertIndex[i]` value is `0`, retrieve the value from the `repeatIndex`, incrementing that pointer, and use the retrieved value as the index into the `uniqueIndex` to get the vert data. Put the vert data in a new `outputVerts[i]` array. You should end up with verts for each `vertIndex` value.
-4. Now you can create `outputIndices` through the `repTable`. Follow the `repTable` instruction conversion below to produce the appropriate indices.
+1. Iterate the `uniqueIndex` with an index pointer `i`, and fetch the referenced vert data from the VG file using the page and vert index. Use the same `i` in `transformIndex` to find the `transform` to apply to the vert. 
+3. Iterate the `vertIndex`  with an index pointer `i` whilst also keeping two index pointers into `uniqueIndex` and `repeatIndex`. When the `vertIndex[i]` value is `1`, retrieve vert data from `uniqueIndex` and increment the respective pointer. When the `vertIndex[i]` value is `0`, retrieve the value from the `repeatIndex`, incrementing that pointer, and use the retrieved value as the index into the `uniqueIndex` to get the vert data. Put the vert data in a new `outputVerts[i]` array.
+4. Iterate the `outputIndices` through the `repTable`. Follow the `repTable` instruction conversion below to produce the appropriate indices.
 
 ### RepTable Instructions
 ```js
