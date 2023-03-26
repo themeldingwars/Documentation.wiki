@@ -62,7 +62,7 @@ uint numVerts
 uint unk10
 ```
 
-For each of these there is a num value describe how many entries you'll find in the data, and the compressed size.
+For each of the Lz77 compressed blocks, there is a num value describe how many entries you'll find in the data, and the compressed size.
 For the `repeatIndex` only, there is an additional ushort to parse before the compressed data, which is an offset value needed after decompression.
 ```
 uint num
