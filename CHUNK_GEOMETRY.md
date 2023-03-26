@@ -164,8 +164,8 @@ A simple approach to get started would be to first process and prepare all verti
 
 To do this, the process would be as follows:
 1. Iterate the `uniqueIndex` with an index pointer `i`, and fetch the referenced vert data from the VG file using the page and vert index. Use the same `i` in `transformIndex` to find the `transform` to apply to the vert. 
-3. Iterate the `vertIndex`  with an index pointer `i` whilst also keeping two index pointers into `uniqueIndex` and `repeatIndex`. When the `vertIndex[i]` value is `1`, retrieve vert data from `uniqueIndex` and increment the respective pointer. When the `vertIndex[i]` value is `0`, retrieve the value from the `repeatIndex`, incrementing that pointer, and use the retrieved value as the index into the `uniqueIndex` to get the vert data. Put the vert data in a new `outputVerts[i]` array.
-4. Iterate the `outputIndices` through the `repTable`. Follow the `repTable` instruction conversion below to produce the appropriate indices.
+2. Iterate the `vertIndex`  with an index pointer `i` whilst also keeping two index pointers into `uniqueIndex` and `repeatIndex`. When the `vertIndex[i]` value is `1`, retrieve vert data from `uniqueIndex` and increment the respective pointer. When the `vertIndex[i]` value is `0`, retrieve the value from the `repeatIndex`, incrementing that pointer, and use the retrieved value as the index into the `uniqueIndex` to get the vert data. Put the vert data in a new `outputVerts[i]` array.
+3. Iterate the `repTable` and use the `repTable` instruction conversion below to produce the indices. Supply your renderer with the outputVerts and indices.
 
 ### RepTable Instructions
 ```js
