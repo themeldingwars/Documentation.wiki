@@ -49,14 +49,19 @@ List all the available zones, even the ones inaccessible by normal means, for th
 | 1163 | Holdout: Jericho            |
 | 1173 | Raid 01 - Defense of Dredge |  
 
+### Operations
+
+| ID   | Name                                         |
+|------|----------------------------------------------|
+| 1069 | Operation_000 [Operation 01 - Miru]          |
+| 1089 | Operation_003 [Operation 03 - The ARES Team] |
+| 1093 | Operation_002 [Operation 02 - High Tide]     |
+
 ### Missions
 
 | ID   | Name                                                                   |
 |------|------------------------------------------------------------------------|
 | 803  | Melding Cave [Mission 15 - Agrievan]                                   |
-| 1069 | Operation_000 [Operation 01 - Miru]                                    |
-| 1089 | Operation_003 [Operation 03 - The ARES Team]                           |
-| 1093 | Operation_002 [Operation 02 - High Tide]                               |
 | 1100 | CoreMission_1.0_EverythingIsShadow [Mission 01 - Everything Is Shadow] |
 | 1101 | CoreMission_6.0_TomClancysMissionSix [Mission 07 - Trespass]           |
 | 1102 | CoreMission_3.0_Razorwind [Mission 04 - Razorwind]                     |
