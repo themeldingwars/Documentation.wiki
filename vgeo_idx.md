@@ -6,6 +6,8 @@ This `static.vgeo` data is used to render geometry data for the `.gtchunks`.
 The `static.vgeo` data consists of vertices, sectioned into pages.
 Each page can contain up to 2048 vertices.
 
+The system is believed to have been introduced in patch 0.6. The earliest known build with is `beta-1586`.
+
 Two versions of these files are known, distinguished by the `version` in the `static.vgeo_idx` header.
 These are version 1 and version 3.
 The main difference between that in version 3, data in `static.vgeo` is compressed with LZMA, and pages do not contain a uniform amount of data.
