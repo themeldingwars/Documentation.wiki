@@ -1,3 +1,5 @@
+- [[APIs]]
+    - [[Lua API]]
 - [[Notes]]
     - [[Attaching Debuggers]]
     - [[Authentication]]
