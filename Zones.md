@@ -1,5 +1,76 @@
+- [[V1962|Zones#V1962]]
+    - [[PvE|Zones#PvE]]
+    - [[PvP|Zones#PvP]]
+    - [[Raids|Zones#Raids]]
+    - [[Missions|Zones#Missions]]
 - [[Complete List|Zones#Complete-List]]
 
+## V1962
+
+List all the available zones, even the ones inaccessible by normal means, for the client version V1962 by categories.
+
+### PvE
+
+| ID   | Name                                                                  |
+|------|-----------------------------------------------------------------------|
+| 12   | Nothing                                                               |
+| 162  | Diamond Head [Diamondhead]                                            |
+| 448  | New Eden                                                              |
+| 805  | Epicenter Melding Tornado Pocket [Epicenter - Melding Tornado Pocket] |
+| 865  | Abyss - Melding Tornado Pocket                                        |
+| 868  | Cinerarium                                                            |
+| 1030 | Sertao                                                                |
+| 1125 | Battlelab_01 [Battlelab 01]                                           |
+| 1162 | BattleLab - The Danger Room                                           |
+       
+
+### PvP
+
+| ID   | Name                         |
+|------|------------------------------|
+| 844  | Omnidyne-M Prototype Stadium |
+| 1147 | Refinery: TDM                |
+
+### Campaign
+
+| ID   | Name                                                                                       |
+|------|--------------------------------------------------------------------------------------------|
+| 833  | Campaign_Act01_Ch01_M08_BlackwaterAnomaly [Mission 20 - Razor's Edge (Blackwater Anomaly)] |
+| 864  | Campaign_Act01_Ch01_M03_DirtyDeeds [Mission 16 - Unearthed]                                |
+| 1003 | Campaign_Act01_Ch01_M01_CrashDown [Mission 03 - Crash Down]                                |
+| 1007 | Campaign_Act01_Ch01_M06_PowerGrab [Mission 18 - Vagrant Dawn]                              |
+| 1008 | Campaign_Act01_Ch01_M07_RiskyBusiness [Mission 14 - Icebreaker]                            |
+
+### Raids
+
+| ID   | Name                        |
+|------|-----------------------------|
+| 1051 | Baneclaw Lair               |
+| 1163 | Holdout: Jericho            |
+| 1173 | Raid 01 - Defense of Dredge |  
+
+### Missions
+
+| ID   | Name                                                                   |
+|------|------------------------------------------------------------------------|
+| 803  | Melding Cave [Mission 15 - Agrievan]                                   |
+| 1069 | Operation_000 [Operation 01 - Miru]                                    |
+| 1089 | Operation_003 [Operation 03 - The ARES Team]                           |
+| 1093 | Operation_002 [Operation 02 - High Tide]                               |
+| 1100 | CoreMission_1.0_EverythingIsShadow [Mission 01 - Everything Is Shadow] |
+| 1101 | CoreMission_6.0_TomClancysMissionSix [Mission 07 - Trespass]           |
+| 1102 | CoreMission_3.0_Razorwind [Mission 04 - Razorwind]                     |
+| 1104 | CoreMission_2.0_Bathsheba [Mission 02 - Bathsheba]                     |
+| 1106 | CoreMission_9.0_KingOfTheDump [Mission 10 - Off The Grid]              |
+| 1113 | CoreMission_5.0_SafeHouse [Mission 06 - Safe House]                    |
+| 1114 | CoreMission_10.0_Taken2 [Mission 11 - Consequence]                     |
+| 1117 | CoreMission_4.0_NoExit [Mission 05 - No Exit]                          |
+| 1134 | Mission 08 - Catch Of The Day                                          |
+| 1151 | Mission 17 - SOS                                                       | 
+| 1154 | Mission 13 - Accelerate                                                | 
+| 1155 | Mission 12 - Prison Break                                              |
+| 1171 | Mission 19 - Gatecrasher                                               |
+| 1181 | M22_Mission_22_Homecoming                                              |
 
 ## Complete List
 
