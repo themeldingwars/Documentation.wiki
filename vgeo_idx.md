@@ -10,7 +10,7 @@ The system is believed to have been introduced in patch 0.6. The earliest known 
 
 Two versions of these files are known, distinguished by the `version` in the `static.vgeo_idx` header.
 These are version 1 and version 3.
-The main difference between that in version 3, data in `static.vgeo` is compressed with LZMA, and pages do not contain a uniform amount of data.
+The difference is that in version 3, data in `static.vgeo` is compressed with LZMA, and pages do not contain a uniform amount of data.
 This results in the `static.vgeo_idx` containing some additional data.
 
 To parse a page from version 1, use the `static.vgeo_idx` to jump to its offset, then parse 27 bytes per vert as specified by the number of verts in the index.
