@@ -8,4 +8,5 @@
 - [[SDB-Table-Contents]]
 - [[Console-Errors]]
 - [[Local Assets]]
+- [[Bitfields, Enums, Indexes]]
 - [[Firefall-Guid-System]]
