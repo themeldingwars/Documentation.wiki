@@ -13,6 +13,7 @@
     - [[Local Assets]]
     - [[Bitfields, Enums, Indexes]]
     - [[Firefall-Guid-System]]
+    - [[Glossary]]
 - [[Formats]]
     - [[Animation|Formats#animation]]
     - [[Audio|Formats#audio]]
