@@ -51,10 +51,11 @@ Indexed by Command Type Id (subtype in apt::BaseCommandDef).
 Tells you the name, table name and environment (client, server, both) of that type of command.
 
 
-#### Quick example
+#### Walkthrough example
 
-Let's just take a quick example to begin with:
+This section is meant to be a quick example to give you an outline for approaching this.
 
+##### 1. Starting from the ability
 When you activate the Omnidyne LGV Calldown it triggers an ability with id `36379`.
 
 Search for ability id `36379` in table `apt::AbilityData`.
@@ -87,6 +88,8 @@ chain/command id 1494703, subtype 102: apt::ConditionalBranchCommandDef
 
 Each command subtype has it's own table in the SDB where the **parameters** of each instance of that command is located.
 
+##### 2. Following a ConditionalBranchCommand
+
 In this case, let's look up the parameters for the ConditionalBranchCommand that is in this chain. Search for its id `1494703` to get a hit in table `apt::ConditionalBranchCommandDef`:
 
 | if_chain | then_chain | else_chain | id      |
@@ -112,6 +115,8 @@ else_chain:
 ```
 
 **Note**: The command `1494699` is of a subtype for which, to our current understanding, the parameters are not present in the `clientdb.sdb`. This goes for the bulk of the `aptgss` commands for which the environment is specified as "server" in table `apt::CommandType`.
+
+##### 3. Encountering status effects
 
 At this point, it's time to introduce **status effects**.
 Status effects effectively work as functions or miniature scripts, and the **application** and **removal** of an effect to an entity is relayed to the client over the network.
