@@ -113,11 +113,21 @@ else_chain:
 
 **Note**: The command `1494699` is of a subtype for which, to our current understanding, the parameters are not present in the `clientdb.sdb`. This goes for the bulk of the `aptgss` commands for which the environment is specified as "server" in table `apt::CommandType`.
 
-Finally, to finish of this quick example, let's take a look at one very important command present here, ImpactApplyEffect. This command applies a **status effect**. The RequireHasEffectCommand is also checking for one.
+At this point, it's time to introduce **status effects**.
+Status effects effectively work as functions or miniature scripts, and the **application** and **removal** of an effect to an entity is relayed to the client over the network.
 
-Status effects effectively work as functions or miniature scripts, and the application and removal of an effect to an entity is relayed to the client over the network.
+In our branch command, we have the RequireHasEffectCommand as the condition, and in the else chain, we have ImpactApplyEffectCommand.
+These commands are both related to status effects.
+The RequireHasEffectCommand with id `1494697` has the *effect_id* `788` and the *negate* `1`.
+The command normally checks if we have the effect or not, in this case the result is negated so it's a check to see if we don't have it.
+In the case where we don't have the effect applied, we proceed in to the else chain with the ImpactApplyEffectCommand.
+This command applies a status effect. If we lookup the command in this instance, `1494702`, we find that it will apply the effect with id `11589`.
 
-If we lookup the command in this instance, `1494702`, we find that it will apply the effect with id `11589`. We can then look up this effect id in table `apt::StatusEffectData`, to find that it specifies an `apply_chain`. This of course means an additional chain of commands that should execute when this effect is applied. 
+We can then look up the effect id  `11589` in table `apt::StatusEffectData`, to find that it specifies an `apply_chain` with id `1102440`. This of course means an additional chain of commands that should execute when this effect is applied. 
+
+Maybe you were curious and looked up the effect `788` in `apt::StatusEffectData`, only to see that it has no chains specified.4
+If you dig deeper you should find that in the `dbvisualrecords::WaterDesc` table, there is a column called `moving_restricted_char_status_effect_id` that references `788`.
+If you follow through with reading these chain, you should find that the above logic is basically "If you are not in water, create a vehicle and mount it. Else, send a message about not being able to summon vehicles in the water.".
 
 ### Execution of commands
 
