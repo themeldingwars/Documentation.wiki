@@ -13,8 +13,6 @@ The game widely makes use of abilities for many scripted actions. For example:
 
 ## Aptitude Command Definitions and Chains
 
-### Introduction
-
 Several tables in the database define parameters for instances of Aptitude commands (CommandDefs).
 
 With our current understanding we can define the following:
@@ -30,32 +28,32 @@ Two ways to trigger chains are:
 - Activating an **ability**, triggering a predetermined chain linked through apt::AbilityData
 - The application, update or removal of a **status effect** triggers chains tied to that status effect and action
 
-### How to "read" a chain with SDBrowser
+## Walkthrough example
 
-#### Related SDB tables talked about in this section
+This section is meant to be a quick example to give you an outline for approaching this.
 
-##### apt::AbilityData
+### Related SDB tables talked about in this section
+
+These tables are central but keep in mind you also have tables for the commands themselves, with the params.
+
+#### apt::AbilityData
 Indexed by Ability Id.
 Specifies the Chain triggered by that Ability.
 
-##### apt::StatusEffectData
+#### apt::StatusEffectData
 Indexed by Status Effect Id.
 Specifies which Chain is triggered when the effect is applied, removed, updated, as well as the "duration" chain.
 
-##### apt::BaseCommandDef
+#### apt::BaseCommandDef
 Indexed by Command/Chain Id.
 Specifies the Command Type (subtype) of that Command Id and optionally the next Command (Chain Id).
 
-##### apt::CommandType
+#### apt::CommandType
 Indexed by Command Type Id (subtype in apt::BaseCommandDef).
 Tells you the name, table name and environment (client, server, both) of that type of command.
 
 
-#### Walkthrough example
-
-This section is meant to be a quick example to give you an outline for approaching this.
-
-##### 1. Starting from the ability
+### 1. Starting from the ability
 When you activate the Omnidyne LGV Calldown it triggers an ability with id `36379`.
 
 Search for ability id `36379` in table `apt::AbilityData`.
@@ -88,7 +86,7 @@ chain/command id 1494703, subtype 102: apt::ConditionalBranchCommandDef
 
 Each command subtype has it's own table in the SDB where the **parameters** of each instance of that command is located.
 
-##### 2. Following a ConditionalBranchCommand
+### 2. Following a ConditionalBranchCommand
 
 In this case, let's look up the parameters for the ConditionalBranchCommand that is in this chain. Search for its id `1494703` to get a hit in table `apt::ConditionalBranchCommandDef`:
 
@@ -116,7 +114,7 @@ else_chain:
 
 **Note**: The command `1494699` is of a subtype for which, to our current understanding, the parameters are not present in the `clientdb.sdb`. This goes for the bulk of the `aptgss` commands for which the environment is specified as "server" in table `apt::CommandType`.
 
-##### 3. Encountering status effects
+### 3. Encountering status effects
 
 At this point, it's time to introduce **status effects**.
 Status effects effectively work as functions or miniature scripts, and the **application** and **removal** of an effect to an entity is relayed to the client over the network.
@@ -130,15 +128,17 @@ This command applies a status effect. If we lookup the command in this instance,
 
 We can then look up the effect id  `11589` in table `apt::StatusEffectData`, to find that it specifies an `apply_chain` with id `1102440`. This of course means an additional chain of commands that should execute when this effect is applied. 
 
+#### 4. Wrapping up
+
 Maybe you were curious and looked up the effect `788` in `apt::StatusEffectData`, only to see that it has no chains specified.
 If you dig deeper you should find that in the `dbvisualrecords::WaterDesc` table, there is a column called `moving_restricted_char_status_effect_id` that references `788`.
 If you follow through with reading these chain, you should find that the above logic is basically "If you are not in water, create a vehicle and mount it. Else, send a message about not being able to summon vehicles in the water.".
 
-### Execution of commands
+## Execution of commands
 
 Here's some notes based on current understanding of the system. Please do note however that most of this is just guesswork based on a combination of the command names, the parameters, the chains of specific abilities and our understanding and knowledge of the game, as well as prototype simulation in test environments.
 
-#### Command environments
+### Command environments
 
 Command chains execute both on the local client and on the server side.
 
@@ -156,7 +156,7 @@ We can be very thankful that a lot of parameters are available to us through the
 It may be important to note that the server and client may not always perform/execute chains in parallel, specifically in regards to the activation commands for calldowns.
 The client does not communicate the attempt to activate a calldown where the player gets a blue marker to place it, until it is placed. But the client itself would already be handling that activation and would know to do this behavior through the specific commands used in those abilities.
 
-#### Command and Chain Results
+### Command and Chain Results
 
 The presence of certain logic commands makes it clear that the execution of a command, as well as the execution of a chain, should be treated as thought it has an outcome of either sucess or failure.
 
@@ -165,12 +165,12 @@ However, given the existence of commands like "UpdateAndWait" and ReturnCommand,
 The current understanding is that commands should "succeed", unless there is some explicitly specified way for them to fail.
 The execution of a chain should halt if one of its commands fail, unless that execution is occurring as the result of a logic command like OrChainCommand.
 
-#### Require Commands
+### Require Commands
 
 The commands that begin with "Require" appear to be general condition checking commands.
 It seems that the command should succeed if requirement is met, and fail if requirement is not met.
 
-#### Target Commands
+### Target Commands
 
 The commands that begin with "Target" appear to modify the "target" or "targets" of subsequent command and chain.
 
@@ -183,7 +183,7 @@ There are many ways for commands to execute and it seems possible that they can 
 Also, some commands seem to refer to just a single target, where as other commands obviously imply multiple.
 It may be that target should be considered a stack.
 
-#### Duration Commands
+### Duration Commands
 
 It is somewhat unclear how the commands whose names include "Duration" should work.
 It seems they should succeed if there is duration remaining and fail otherwise.
@@ -194,7 +194,7 @@ When executed, it seems this command should fail if more time than the param has
 Meanwhile, AirborneDurationCommand has no params.
 Presumably this should fail if the player is not airborne - as there would be no duration remaining.
 
-#### Logic Commands
+### Logic Commands
 
 The commands that begin with "Logic" seem to be used to execute additional chains and using the results of the chains to determine its actions.
 
@@ -206,7 +206,7 @@ Here, it seems to be appropriate to execute the commands of the chain, treating 
 
 LogicAndChainCommand, specifies just a chain. Execute the chain as per normal, but also implement the always_success param like above.
 
-#### Register and NamedVar Commands
+### Register and NamedVar Commands
 
 Register appears to refer to a single value existing within the execution context that can be modified and passed to subchains/effects.
 
@@ -226,7 +226,7 @@ This is just one way that the register is used. In the case of gliders for examp
 
 NamedVars, appear to be something that should persist even outside of the initial execution context. For example, the ability activated as a result of the proximity command of a glider pad deployable should somehow have access to the correct WingFX value even though the value is not specified within that ability - meaning it perhaps should either have been persisted when the proximity command was registered, or it should be stored in relation to the deployable entity and be made available upon the execution of the ability triggered by it.
 
-#### Proximity Commands
+### Proximity Commands
 
 With the RegisterClientProximityCommand executed, the client will report "LocalProximityAbilitySuccess" (for local player) or "RemoteProximityAbilitySuccess" (other players) to the server if the proximity conditions specified in the command are fulfilled.
 
