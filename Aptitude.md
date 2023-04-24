@@ -125,7 +125,7 @@ This command applies a status effect. If we lookup the command in this instance,
 
 We can then look up the effect id  `11589` in table `apt::StatusEffectData`, to find that it specifies an `apply_chain` with id `1102440`. This of course means an additional chain of commands that should execute when this effect is applied. 
 
-Maybe you were curious and looked up the effect `788` in `apt::StatusEffectData`, only to see that it has no chains specified.4
+Maybe you were curious and looked up the effect `788` in `apt::StatusEffectData`, only to see that it has no chains specified.
 If you dig deeper you should find that in the `dbvisualrecords::WaterDesc` table, there is a column called `moving_restricted_char_status_effect_id` that references `788`.
 If you follow through with reading these chain, you should find that the above logic is basically "If you are not in water, create a vehicle and mount it. Else, send a message about not being able to summon vehicles in the water.".
 
