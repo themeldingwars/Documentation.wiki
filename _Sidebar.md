@@ -1,6 +1,7 @@
 - [[APIs]]
-    - [[Web API]]
+    - [[Events API]]
     - [[Lua API]]
+    - [[Web API]]
 - [[Notes]]
     - [[Attaching Debuggers]]
     - [[Authentication]]
