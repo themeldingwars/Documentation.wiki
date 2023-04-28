@@ -1,6 +1,6 @@
 # Web API
 
-Besides the [[Lua API|API/Lua]] Firefall uses a rather extensive web API for most of the actions that work with the backend.
+Besides the [[Lua API]] Firefall uses a rather extensive web API for most of the actions that work with the backend.
 
 ## Old list
 
