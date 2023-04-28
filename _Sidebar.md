@@ -28,6 +28,7 @@
     - [[Physics|Formats#physics]]
 - [[Protocols]]
     - [[Game Server Protocol Overview]]
+    - [[Jingle]]
     - [[Matrix Connection Test Step Through|Matrix-Connection-Test]]
     - [[Packets]]
     - [[Networked Views|Views,-Updates-and-Keyframes]]
