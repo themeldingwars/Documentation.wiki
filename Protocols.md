@@ -1,5 +1,5 @@
 - [[Game Server Protocol Overview]]
-- [[Jingle]
+- [[Jingle]]
 - [[Matrix Connection Test]]
 - [[Packets]]
 - [[Views, Updates and Keyframes]]
