@@ -77,6 +77,7 @@ https://market.firefallthegame.com/resources
 ## See also
 
 * [[Lua API]]
+* [[URLs]]
 
 ## References
 
