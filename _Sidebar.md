@@ -1,4 +1,5 @@
 - [[APIs]]
+    - [[Web API]]
     - [[Lua API]]
 - [[Notes]]
     - [[Attaching Debuggers]]
