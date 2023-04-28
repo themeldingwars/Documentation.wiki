@@ -1,6 +1,10 @@
 # Source listing
 
-The FirefallClient.exe contains a lot of strings, among those are also debug information with full paths to source files. Here's the full list for the stabilization build 1334r0:
+The FirefallClient.exe contains a lot of strings, among those are also debug information with full paths to source files.
+
+## 1334r0
+
+Here's the full list for the stabilization build 1334r0:
 
 ```
 c:\buildroot\environment\stabilization\gen\client\app\firefall\impl\autogen\pbfirefall\pbfirefall_client.h
