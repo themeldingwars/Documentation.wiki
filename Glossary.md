@@ -28,7 +28,7 @@
 | SL | Soul |
 | Soul | Console or Engine depending on context |
 | SDB | Static Database |
-| VCS | Vehicle Class? |
+| VCS | Vehicle Class or Vehicle Component System |
 | SM | Scream - Audio library |
 | IMPL | Implementation |
 | APT | Aptitude |
