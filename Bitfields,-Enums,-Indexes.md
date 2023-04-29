@@ -30,3 +30,4 @@
 * [[XP Reward Types]]
 * [[Zone Types]]
 * [[Thumper States]]
+* [[Locales]]
