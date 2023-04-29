@@ -16,7 +16,6 @@
     - [[Local Assets]]
     - [[netlib]]
     - [[SDB Table Contents]]
-    - [[Source Listings]]
     - [[URLs]]
     - [[Zones]]
 - [[Formats]]
