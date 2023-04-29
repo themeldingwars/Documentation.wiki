@@ -48,3 +48,8 @@
     - [[Graphics|Tools#graphics]]
     - [[Networking|Tools#networking]]
     - [[Physics|Tools#physics]]
+- [[Client Dumps]]
+    - [[V1189|Client Dumps#V1189]]
+    - [[V1287|Client Dumps#V1287]]
+    - [[V1334|Client Dumps#V1334]]
+    - [[V1962|Client Dumps#V1962]]
