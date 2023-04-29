@@ -1,33 +1,38 @@
 ## Character
+* [[Ability Slots]]
+* [[Attachment Role]]
+* [[CAIS State]]
+* [[Character Movestate]]
 * [[Character Permissions]]
 * [[Character Staff Flags]]
 * [[Character State]]
-* [[Character Movestate]]
-* [[Races]]
-* [[Attachment Role]]
 * [[Combat Flags]]
-* [[CAIS State]]
+* [[Races]]
 * [[Monster Visual Option Types]]
-* [[Ability Slots]]
+
 
 ## Items
-* [[Item Types]]
 * [[Item Flags]]
+* [[Item Types]]
 * [[Inventory Types]]
 
+
 ## Warpaints
-* [[Warpaint Palette Types]]
-* [[Warpaint Palette Type Flags]]
-* [[Warpaint Palette Display Flags]]
-* [[Warpaint Pattern Usage]]
 * [[Loadout Visual Types]]
+* [[Warpaint Palette Display Flags]]
+* [[Warpaint Palette Type Flags]]
+* [[Warpaint Palette Types]]
+* [[Warpaint Pattern Usage]]
+
 
 ## Other
 * [[Chat Channels]]
 * [[Chat Party Member State]]
-* [[Terminal Types]]
 * [[Interaction Types]]
+* [[Locales]]
+* [[Terminal Types]]
+* [[Thumper States]]
 * [[XP Reward Types]]
 * [[Zone Types]]
-* [[Thumper States]]
-* [[Locales]]
+
+
