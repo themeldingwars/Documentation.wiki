@@ -7,4 +7,6 @@
 5: AbilityAux
 6: AbilityMedical
 13: AbilitySIN
+16: AbilityCalldownVehicle // The client has been observed to ignore this in favor of sending ActivateConsumable if the vehicle is on the calldowns bar.
+17: AbilityCalldownGlider
 ```
