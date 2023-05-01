@@ -168,3 +168,23 @@ struct FILE
 
 * [vbindiff - comparing binary files](http://www.cjmweb.net/vbindiff/)
 * [signsrch - Search a file for compressed streams](http://aluigi.altervista.org/mytoolz/signsrch.zip)
+
+
+## Version History
+
+### sd2 - Version 12
+* Latest: prod-1962
+* Earliest: prod-1931
+
+### sd2 - Version 11
+* Latest: beta-1869
+* Earliest: beta-1475
+
+### sd2 - Version 9
+* Latest: beta-1460
+* Earliest: beta-1384
+
+### sd2 - Version 7
+* Latest: beta-1297
+* Earliest: beta-1297
+
