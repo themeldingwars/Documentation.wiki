@@ -41,14 +41,11 @@ OperatorHost= "indev.themeldingwars.com"
 
 The following sections describe how the connection to the game server is established and how it is utilized (eg. Channels, see more of that below).
 
-## Endianness
-
-Data sent to and received from the game server is ``Big Endian``.
-Knowledge of this is crucial to correctly send and interpret datagrams, but more so to correctly interpret captured datagrams, which will not be covered here though.
-
 ## Handshake
 Having received an IPV4 address to connect to, the client goes ahead and establishes a ``UDP`` based connection using port ``25000``.
 On this connection, client and server communicate through a custom protocol which requires a handshake after the connection was established.
+
+**The handshake messages use ``Big Endian`` byte order.**
 
 The command format for these handshake messages is:
 ```cpp
@@ -58,8 +55,10 @@ SocketID        Id for msg
 00 00 00 00     50 4F 4B 45 
 ```
 
-For the matrix handshake the socket id is always ``0``
+For the matrix handshake the socket id is always ``0``.
+
 The first packet that the client sends a ``POKE`` message to the server to start off the connection.
+
 (You can use ``matrix_connectiontest ip`` in the console to test the handshaking and a simple connection)
 
 The flow is
@@ -121,32 +120,41 @@ All packets to and from the server start with a `uint` for the socket id that wa
 
 Below is the packet header:
 ```cpp
-[uint]         [2bits]      [2bits]         [1bit]         [11bits] 
-----------     ---------    ------------    ------------    ------------ 
-SocketID       Channel      Resend Count    Is Splitted     Length
+[uint]
+----------
+SocketID
 ```
 
-TODO:  Check
+Following a non 0 socket id, the packet can contain multiple messages. Each message starts with a message header of two bytes.
+
+Below is the message header:
+```cpp
+[2bits]      [2bits]         [1bit]         [11bits] 
+---------    ------------    ------------    ------------ 
+Channel      Resend Count    Is Splitted     Length
+```
+
+**The packet and message headers are written in ``Big Endian`` byte order.**
 
 UDP packets have a max size and so if a message being sent is bigger than this size it will have to be split across multiple packets.
 If a packet is splitted then the `Is Splited` will be `1`, split packets are per channel and not global across them.
 If a channel comes across a split packet then that stream is blocked until all the all the fragments for it are received and can be assembled back into the full packet.
 
-If a packet is marked as splited the data for that should be held in a buffer and the next message with the sequence number directly after should be appended. This process should be repeated until the next packet in sequence that doesn't have the `Is Splitted` set is encountered, this marks the end of that split packet. 
-All the buffered packet data up untill but not including this should be reassembled to form the full packet data.
+If a packet is marked as splitted the data for that should be held in a buffer and the next message with the sequence number directly after should be appended. This process should be repeated until the next packet in sequence that doesn't have the `Is Splitted` set is encountered, this marks the end of that split packet. 
+All the buffered packet data up until but not including this should be reassembled to form the full packet data.
 
 There are 4 different channels that a message can get sent over `Channel` indicates what one the message is using.
 Channel 1 and 2 are reliable while channel 0 and 3 are unreliable.
 
 We need to branch the logic for parsing a packet here to handle the channel types.
 
-### Channel 1, 2 and 3
-All of these channels have another `ushort` for the sequence number for that packet.
+### Sequence number on Channel 1, 2 and 3
+For these channels, following the message header we have a `ushort` sequence number. **This sequence number if written in ``Big Endian`` byte order.**
 The sequence number is per channel and per direction. eg sending on channel 1 will have a different sequence number than sending on channel 2.
 
-
-### Channel 1 and 2
-Since these are both reliable channels we need to check the `Resend Count`, if this is greater than 0 than we need to xor the data to get the correct values. and ofc its not a static value to xor against, we use the `Resend Count` to index a preset list of xor values.
+### Reliable Channel 1 and 2
+Since these are both reliable channels, messages must be acknowledge as received by sending the matching Ack message on channel 0.
+If the Ack is not received by the client, it will resend the message. We need to check the `Resend Count`, if this is greater than 0 than we need to xor the data to get the correct values. and ofc its not a static value to xor against, we use the `Resend Count` to index a preset list of xor values.
 Below is the list of xor values to use.
 ```csharp
 byte[] xors = new byte[] { 0x00, 0xFF, 0xCC, 0xAA };
@@ -154,14 +162,16 @@ byte[] xors = new byte[] { 0x00, 0xFF, 0xCC, 0xAA };
 eg if the `Resend Count` is 1 then we would XOR all the data after the  `Sequence Number` with 0xFF (``xors[Resend Count]``)
 
 
-### Channel 2 and 3
+### GSS header Channel 2 and 3
 The next part of the header is common for both of these channels.
 ```cpp
 [byte]           [byte[7]]    [byte] 
 -------------    ---------    ------------
-Controller ID    Entiy ID     Msg ID
+Controller ID    Entity ID     Msg ID
 ```
-**Note: This is the same as the player CID that can be gotten from the LUA API only with the first and last byte overwritten.**
+**The gss header and all data following is written in ``Little Endian`` byte order.**
+
+**Note: Entities are adressed with an 8 byte guid. The first byte is overwritten with a typecode (Controller Id) to address the message to different views belonging to this entity.**
 
 The data after this header is packet specific.
 We can route to the correct handler with the controller ID and the Msg ID
