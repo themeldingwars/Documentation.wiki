@@ -121,7 +121,7 @@ Channel      Resend Count    Is Splitted     Length
 This is the client sending a request to the server with its time as a micro second unix epoch. </br>
 This is used as the connections heartbeat and is periodically.
 
-## 6: C 🖧 - TimeSyncResponse
+## 6: S 🖧 - TimeSyncResponse
 
 ```
 [uint]          [ushort]        [byte]      [long]                      [long]
@@ -164,7 +164,7 @@ Channel      Resend Count    Is Splitted     Length
 Another time sync request. </br>
 **Note:** Perhaps its one per reliable channel (Channel 1 and 2) ?
 
-## 8: C 🖧 - TimeSyncResponse
+## 8: S 🖧 - TimeSyncResponse
 
 ```
 [uint]          [ushort]        [byte]      [long]                      [long]
