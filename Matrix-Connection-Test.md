@@ -66,8 +66,8 @@ The server replies back to the port the POKE came from with a HEHE message with 
 
 ## 3: C 🖥️ - KISS
 ```
-[uint]          [char * 4]      [uint]
-SocketID        MsgID           Protocol Version     Streaming Protocol Version
+[uint]          [char * 4]      [uint]              [ushort]
+SocketID        MsgID           Socket ID           Streaming Protocol Version
 -----------     -----------     -----------         -----
 00 00 00 00     50 4F 4B 45     AE 75 EA 41         42 E2
 0               KISS            1105884590          57922
