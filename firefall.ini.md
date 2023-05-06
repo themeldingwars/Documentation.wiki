@@ -163,4 +163,15 @@ UseCPUSkinning = true ; (boolean) See https://software.intel.com/en-us/articles/
 [Globalization]
 ChineseEnabled = true ; Enable the zh locale
 RussianEnabled = true ; Enable the ru locale
+
+[AutoLogin]
+MaxTimes = 0 ; (int) Set to at least 1 to enable
+Account = ""; (string)
+SavedPassword = true ; (boolean)
+CharacterName = "" ; (string)
+DevMatrixAddress = "" ; (string) This override seems to apply to the oracle ticket request body
+SpectatorMode = false ; (boolean)
+SpectatorDirectorControl = false ; (boolean)
+SpectatorTargetGuid = 0 ; (long)
+RandomReplay = false ; (boolean) Unsure how this one works
 ```
