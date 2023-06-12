@@ -86,7 +86,7 @@
 
 ## SendEmergencyChat
 * Triggered via UI function `Chat.SendChannelText` but only in certain conditions. One of the conditions might be Zone chat.
-* The server equivalent is likely **ReceiveEmergencyChat**.
+* The server equivalent is likely **[ReceiveEmergencyChat](#receiveemergencychat)**.
 * One way to trigger these is to send **ExitZone** to the client, reload the UI and send a chat message.
 
 # Server
