@@ -62,9 +62,9 @@
 
 ## SuperPing
 * Sent repeatedly by the client when `debuglag.networkSuperPing` is set to 1.
-* The message contains an array of microsecond epoch timestamps, but the client will only send 1 (its local time as it recieves it through TimeSync)
-* The server responds with **[SuperPing](#superping)**.
-* An unknown value at the end. If the server sends back the matching value in the **SuperPing** then the client displays the results in the onscreen graph. Otherwise, the client logs the outcome to the console.
+* The message contains an array of microsecond epoch timestamps, but the client will only send 1 (its local time as it receives it through TimeSync)
+* The server responds with **[SuperPong](#superpong)**.
+* An unknown value at the end. If the server sends back the matching value in the **[SuperPong](#superpong)** then the client displays the results in the onscreen graph. Otherwise, the client logs the outcome to the console.
 
 ## StressTestMasterObject
 * UNKNOWN
@@ -73,7 +73,7 @@
 ## ServerProfiler_RequestNames
 * UNKNOWN
 * We don't know exactly when the client sends this message.
-* Presumably related to **[ServerProfiler_SendNames](serverprofiler_sendnames)**.
+* Presumably related to **[ServerProfiler_SendNames](#serverprofiler_sendnames)**.
 
 ## LogInstrumentation
 * Sent by the client early in the session with the type `Event` and action `usersettings`, includes information about the clients network / video quality settings.
