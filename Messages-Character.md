@@ -64,6 +64,8 @@
 ## BattleframePurchased
 
 ## CollectLoot
+* Triggered by the client when it wants to pick up loot.
+* The server can respond by sending [SimulateLootPickup](#simulatelootpickup) to the local Character BaseController, and [LootObjectCollected](/themeldingwars/Documentation/wiki/Messages-AreaVisualData#lootobjectcollected) to the remote AeraVisualData LootObjectView.
 
 ## TempSlotAbilities
 
@@ -78,6 +80,7 @@
 ## MovementInputFake
 
 ## FireInputIgnored
+* Sent from Character CombatController, seemingly in cases where the client thinks the local player should not be able to fire their weapon.
 
 ## FireBurst
 * Sent from Character CombatController when the local player presses the fire button.
@@ -139,28 +142,42 @@
 ## ChangeLookAtTarget
 
 ## ActivateAbility
+* Sent from Character CombatController when the client wants to activate an ability.
+* The client communicates the ability slot index that it wants to activate. There is also some optional data that allows for specifying a target.
+* The server can respond with [AbilityActivated](#abilityactivated).
 
 ## NPCInteractWithTarget
 
 ## TargetAbility
 
 ## DeactivateAbility
+* Sent from Character CombatController when the client wants to deactivate an ability.
+* The client communicates the ability slot index that it wants to deactivate.
+* Not sure of an example for characters, but for vehicles, an example is the horn ability, which is activate only as long as the button is held.
 
 ## ActivateConsumable
+* Sent from Character CombatController when the client wants to activate an item.
+* The client communicates the item id that it wants to activate.
+* In the case of a vehicle item, which can be placed both on the consumables bar and be equipped into the vehicle loadout slot, if the vehicle is on the consumable bar, then ActivateConsumable will be sent, even if the user activates it by pressing the respective ability button.
 
 ## SetNoSpreadFlag
 
 ## ExitAttachmentRequest
+* Sent from Character BaseController when the client wants to stop being attached, such as exiting from a vehicle.
+* The server can respond with [ExitingAttachment](#exitingattachment) and then making the necessary shadowfield updates to the respective views.
 
 ## NPCSetInteractionType
 
 ## PerformEmote
+* Sent from Character BaseController when the client wants to perform an emote.
+* The server can respond by updating EmoteID on the local Character BaseController and remote Character ObserverView.
 
 ## NotifyDialogScriptComplete
 
 ## PerformQuickChatCommand
 
 ## PerformTextChat
+* Sent from Character BaseController or Character SpecatorController through the UI functions `Chat.SendChannelText` and `Chat.SendWhisperText`.
 
 ## PerformDialog
 
