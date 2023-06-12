@@ -2,6 +2,8 @@
 A ``View`` is a collection of namespace networked variables from the server.<br>
 A ``Controller`` is much the same but present on the client that owns that entity, and allows that client to send commands to the server about it.
 
+Messages related to these views are communicated on the GSS channels.
+
 ## Shadow Fields
 The state in views are variables referred to as ``ShadowFields``, these are replicated down from the server to the client in ``Keyframe`` or ``Update`` messages.
 
@@ -83,6 +85,7 @@ The checksum is the CRC32 of its Keyframe data.
 
 This is a regular message containing a 2 byte ushort value.
 This value is the RefId that you assign to the view of the entity that you send the message to.
+(The official name for this concept is likely View Mapping)
 
 ### Structure of Routed Multiple Message (id 8)
 
