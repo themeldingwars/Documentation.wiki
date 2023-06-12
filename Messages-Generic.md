@@ -171,10 +171,10 @@
 * Graph sample data for `debugevent` related console commands.
 
 ## DebugLagPlayerSample
-* Graph sample data for `debuglag.networkDev`  (which sends NonDevDebugCommand DEBUGLAG 1)
+* Graph sample data for `debuglag.networkDev`  (which sends **NonDevDebugCommand** DEBUGLAG 1)
 
 ## DebugLagSimulationSample
-* Graph sample data for `debuglag.gssSchedDev` (which sends DEV_ExecuteCommand GSS ` [ 'debuglag_simulation', '1' ]`).
+* Graph sample data for `debuglag.gssSchedDev` (which sends [DEV_ExecuteCommand](../Messages-Matrix#dev_executecommand) GSS ` [ 'debuglag_simulation', '1' ]`).
 
 ## DebugLagRaiaSample
 * Graph sample data for `debuglag.raiaDev`
