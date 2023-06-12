@@ -295,7 +295,7 @@
 ## ClientUIEvent
 
 ## SetMovementSimulation
-* Sent by the client when changing 'network.updatePeriodMax'.
+* Sent by the client when changing `network.updatePeriodMax`.
 * Sent by the client when executing `network.interpolationDelay` in the console.
 
 ## RequestRespawn
