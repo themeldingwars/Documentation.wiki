@@ -15,14 +15,18 @@
 ## PlayerReady
 
 ## FetchQueueInfo
+* Triggered by the UI.
+* The server can respond with [FetchQueueInfo_Response](#fetchqueueinfo_response).
 
 ## MatchQueue
+* Triggered by the UI function `Game.QueueForPvP`, and maybe `Game.QueueRandom`, `Game.QueueForLFG`
 
 ## ClearSavedMatchQueue
 
 ## MatchmakerSetPenalties
 
 ## MatchAccept
+* Triggered by the UI function `Game.AcceptPvPMatch`
 
 ## ChallengeCreate
 
@@ -55,6 +59,7 @@
 ## LFGLeave
 
 ## MapOpened
+* Triggered by the UI when the world map is opened.
 
 ## BattleframePurchased
 
