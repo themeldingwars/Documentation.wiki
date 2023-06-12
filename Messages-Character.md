@@ -278,6 +278,7 @@
 ## DuelRequest
 
 ## PickupCarryableObjectByProximity
+* Sent from Character BaseController when local player walks over a CarryableObject for which pickup_by_interaction = 0.
 
 ## DropCarryableObject
 
