@@ -4,15 +4,15 @@
 * Sent by the client as the first message after connecting.
 * It communicates whether we are a dev, which game client version we have, which character we want to log in as, our networking socket preferences, locale. It also includes the matrix ticket received through oracle, which likely serves to authenticate us.
 * The message is also sent during `matrix_connectionTest`. In this scenario, most values are 0.
-* The canonical response is assumed to be **[WelcomeToTheMatrix](#welcometothematrix)**.
+* The canonical response is assumed to be [WelcomeToTheMatrix](#welcometothematrix).
 
 ## EnterZoneAck
-* Sent by the client in response to **[EnterZone](#enterzone)**.
+* Sent by the client in response to [EnterZone](#enterzone).
 * This message contains a Flags byte, the value is set based on the cvars `login.connectAsReferee`, `login.connectAsSpectator` or `login.conectAsSuperSpectator`. The server can then act upon these flags.
 * The game client has some alternative modes which allow to specify a target to spectate, one example is the autologin that can be configured via command line or firefall.ini. If the related values including a spectator target are set, the target is also communicated in this message.
 
 ## ExitZoneAck
-* Sent by the client in response to **[ExitZone](#exitzone)**.
+* Sent by the client in response to [ExitZone](#exitzone).
 * No data
 
 ## KeyframeRequest
@@ -34,7 +34,7 @@
 ## Referee_ExecuteCommand
 * UNKNOWN
 * There are no known cases in which this message is sent.
-* Presumably for referee accounts used for esports pvp matches back in the days. A guess is that it uses the same format as DEV_ExecuteCommand with an added match guid.
+* Presumably for referee accounts used for esports pvp matches back in the days. A guess is that it uses the same format as [DEV_ExecuteCommand](#dev_executecommand) with an added match guid.
 
 ## RequestPause
 * Sent by the client when the UI function `Player.RequestPause` is executed.
@@ -47,24 +47,24 @@
 ## ClientStatus
 * Sent by the client periodically during the session.
 * Contains client networking stats such as RTT, bytes sent and received, quality of service. Much of this information is displayed in the window title, and it is also periodically logged to the console.
-* **[MatrixStatus](#matrixstatus)** is the server equivalent.
+* [MatrixStatus](#matrixstatus) is the server equivalent.
 
 ## ClientPreferences
 * Sent by the client when certain network settings are changed, e.g:
 	* When executing `debuglag.matrixDev 1` in the console.
 	* When executing `network.minBatchDelay.wireless.max` in the console.
 * Contains information about client network settings.
-* The message contents are also included in **[Login](#login)**.
+* The message contents are also included in [Login](#login).
 
 ## SynchronizationResponse
-* Sent by the client in response to **[SynchronizationRequest](#synchronizationrequest)**
+* Sent by the client in response to [SynchronizationRequest](#synchronizationrequest)
 * Related to RedHanded.
 
 ## SuperPing
 * Sent repeatedly by the client when `debuglag.networkSuperPing` is set to 1.
 * The message contains an array of microsecond epoch timestamps, but the client will only send 1 (its local time as it receives it through TimeSync)
-* The server responds with **[SuperPong](#superpong)**.
-* An unknown value at the end. If the server sends back the matching value in the **[SuperPong](#superpong)** then the client displays the results in the onscreen graph. Otherwise, the client logs the outcome to the console.
+* The server responds with [SuperPong](#superpong).
+* An unknown value at the end. If the server sends back the matching value in the [SuperPong](#superpong) then the client displays the results in the onscreen graph. Otherwise, the client logs the outcome to the console.
 
 ## StressTestMasterObject
 * UNKNOWN
@@ -73,7 +73,7 @@
 ## ServerProfiler_RequestNames
 * UNKNOWN
 * We don't know exactly when the client sends this message.
-* Presumably related to **[ServerProfiler_SendNames](#serverprofiler_sendnames)**.
+* Presumably related to [ServerProfiler_SendNames](#serverprofiler_sendnames).
 
 ## LogInstrumentation
 * Sent by the client early in the session with the type `Event` and action `usersettings`, includes information about the clients network / video quality settings.
@@ -86,13 +86,13 @@
 
 ## SendEmergencyChat
 * Triggered via UI function `Chat.SendChannelText` but only in certain conditions. One of the conditions might be Zone chat.
-* The server equivalent is likely **[ReceiveEmergencyChat](#receiveemergencychat)**.
-* One way to trigger these is to send **[ExitZone](#exitzone)** to the client, reload the UI and send a chat message.
+* The server equivalent is likely [ReceiveEmergencyChat](#receiveemergencychat).
+* One way to trigger these is to send [ExitZone](#exitzone) to the client, reload the UI and send a chat message.
 
 # Server
 
 ## SigscanData
-* Presumably related to **[RequestSigscan](#requestsigscan)** and RedHanded.
+* Presumably related to [RequestSigscan](#requestsigscan) and RedHanded.
 
 ## WelcomeToTheMatrix
 * Sent by the server in response to **Login**
@@ -104,19 +104,19 @@
 * When the `type` is `sysmsg`, the client appears to generate a chat message UI event. As a result, the `data` is printed as a chat message on the `Broadcast` chat channel.
 
 ## EnterZone
-* A message sent by the server after **[WelcomeToTheMatrix](#welcometothematrix)**.
+* A message sent by the server after [WelcomeToTheMatrix](#welcometothematrix).
 * Contains ZoneInfo, ZoneTimeSyncInfo, GameClockInfo and SpectatorModeFlag.
 * In ZoneInfo, the zoneId specifices the zone that the client will then load. The .zone file timestamp is included and the client will validate that they match.
-* The client responds with **[EnterZoneAck](#enterzoneack)**, or terminates the connection if the zone timestamp did not match.
+* The client responds with [EnterZoneAck](#enterzoneack), or terminates the connection if the zone timestamp did not match.
 
 ## UpdateZoneTimeSync
 * A message sent by the server early in the session.
 * The message contains values that affect the ingame day and night cycle.
-* The message contents are also included in **[EnterZone](#enterzone)**.
+* The message contents are also included in [EnterZone](#enterzone).
 
 ## HotfixLevelChanged
 * A message that can be sent by the server to change the hotfix level.
-* The HotfixLevel is also included in the **[EnterZone](#enterzone)** message.
+* The HotfixLevel is also included in the [EnterZone](#enterzone) message.
 
 ## ExitZone
 * No data.
@@ -125,7 +125,7 @@
 ## MatrixStatus
 * Sent by the server periodically during the session.
 * Contains server networking stats such as RTT, bytes sent and received, quality of service. Much of this information is displayed in the window title, and it is also periodically logged to the console.
-* **[ClientStatus](#clientstatus)** is the client equivalent.
+* [ClientStatus](#clientstatus) is the client equivalent.
 
 ## MatchQueueResponse
 * Presumably the response to clients **GSS Character Command MatchQueue**
@@ -179,7 +179,7 @@
 
 ## SynchronizationRequest
 * A message sent by the server early in the session.
-* The client responds with **[SynchronizationResponse](#synchronizationresponse)**.
+* The client responds with [SynchronizationResponse](#synchronizationresponse).
 * The client seems to run the data through RedHanded.
 
 ## GamePaused
@@ -188,7 +188,7 @@
 * (TODO) Figure out the other params of the message, and how to properly recover the session when unpausing.
 
 ## SuperPong
-* Sent by the server in response to **[SuperPing](#superping)**.
+* Sent by the server in response to [SuperPing](#superping).
 * The server is expected to append four microsecond epoch timestamps, sending back a total of five with the clients original timestamp. The four serverside timestamps are interprented by the client as:
   - matrix_upstream
   - gss_received
@@ -197,7 +197,7 @@
 
 ## ServerProfiler_SendNames
 * UNKNOWN
-* Presumably related to **[ServerProfiler_RequestNames](#serverprofiler_requestnames)**
+* Presumably related to [ServerProfiler_RequestNames](#serverprofiler_requestnames)
 
 ## ServerProfiler_SendFrame
 * UNKNOWN
@@ -220,8 +220,8 @@
 ## ReceiveEmergencyChat
 * A message that triggers the game client to send chat messages on the Zone channel.
 * Can specify the desired display name, entity id and chat icons.
-* Presumably the server response for **[SendEmergencyChat](#sendemergencychat)**.
+* Presumably the server response for [SendEmergencyChat](#sendemergencychat).
 
 ## UpdateDevZoneInfo
 * Updates the `devPorts` and `devPids` info. These are displayed in the output of the `matrix_printInstanceInfo` message.
-* The message contents are also included in **[EnterZone](#enterzone)**.
+* The message contents are also included in [EnterZone](#enterzone).
