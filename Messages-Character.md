@@ -369,3 +369,234 @@
 ## UpdateFriendStatus
 
 ## ClaimBountyRewards
+
+# Events
+
+## MarketRequestComplete
+
+## ReceiveWeaponTweaks
+
+## TookDebugWeaponHitPublic
+
+## TookDebugWeaponHit
+
+## DebugWeaponStats
+
+## RewardInfo
+
+## ProgressionXpRefresh
+
+## ReceivedDeferredXP
+
+## PublicCombatLog
+
+## PrivateCombatLog
+
+## AnimationUpdated
+
+## RaiaNPCDebugging
+
+## WeaponProjectileFired
+
+## AbilityProjectileFired
+
+## ProjectileHitReported
+
+## Stumble
+
+## QuickChat
+
+## ProximityTextChat
+
+## JumpActioned
+
+## JumpRolled
+
+## Respawned
+
+## CalledForHelp
+
+## TookHit
+
+## AlmostHit
+
+## DealtHit
+
+## Killed
+
+## WarnLockTargeted
+
+## CurrentPoseUpdate
+
+## ConfirmedPoseUpdate
+
+## PublicDebugMovementUpdate
+
+## ForcedMovement
+
+## ForcedMovementCancelled
+
+## GrappleClimbPermission
+
+## AbilityActivated
+
+## AbilityFailed
+
+## AbilityCooldowns
+
+## NPCInteraction
+
+## OpenMovieDialog
+
+## PrivateDialog
+
+## PublicDialog
+
+## AddOrUpdateInteractives
+
+## RemoveInteractives
+
+## InteractionProgressed
+
+## InteractionCompleted
+
+## InteractedWithProgressed
+
+## InteractedWithCompleted
+
+## InventoryUpdate
+
+## UnlocksUpdate
+
+## WorkbenchUpdate
+
+## SimulateLootPickup
+
+## DisplayRewards
+
+## TrackerEvent
+
+## TrackerPulse
+
+## PriorityTargetSet
+
+## ResourceNodeCompletedEvent
+
+## FoundResourceAreas
+
+## GeographicalReportResponse
+
+## ResourceLocationInfosResponse
+
+## UiNamedVariableUpdate
+
+## DuelNotification
+
+## NewUiQuery
+
+## UiQueryCancelled
+
+## FetchQueueInfo_Response
+
+## MatchQueueResponse
+
+## ChallengeCreateResponse
+
+## CharacterLoaded
+
+## VendorTokenMachineResponse
+
+## SalvageResponse
+
+## RepairResponse
+
+## SlotModuleResponse
+
+## UnslotAllModulesResponse
+
+## SlotGearResponse
+
+## SlotVisualResponse
+
+## SlotVisualMultiResponse
+
+## TinkeringPlanResponse
+
+## UnlockContentSuccess
+
+## PushBehavior
+
+## PopBehavior
+
+## SelfReviveResponse
+
+## ApplyCameraShake
+
+## ReceivedWebUIMessage
+
+## ExitingAttachment
+
+## LootDistributionStartEvt
+
+## LootDistributionUpdateEvt
+
+## LootDistributionCompletionEvt
+
+## ForcedWeaponSwap
+
+## ChatPartyUpdate
+
+## BagInventoryUpdate
+
+## LevelUpEvent
+
+## FactionReputationUpdate
+
+## TutorialStateInitializeEvt
+
+## TutorialStateUpdateEvt
+
+## DailyLoginRewardsUpdateEvt
+
+## Fabrication_FetchAllInstances_Response
+
+## Fabrication_FetchAllRecipes_Response
+
+## Fabrication_FetchInstance_Response
+
+## Fabrication_Start_Response
+
+## Fabrication_ApplyAction_Response
+
+## Fabrication_GenerateResult_Response
+
+## Fabrication_Finalize_Response
+
+## Fabrication_Claim_Response
+
+## PostStatEvent
+
+## BountyRerollProductInfoUpdateEvt
+
+## EliteLevels_InitAllFrames
+
+## EliteLevels_InitFrame
+
+## EliteLevels_UpgradesChanged
+
+## EliteLevels_UnusedPointsChanged
+
+## EliteLevels_IncreaseXp
+
+## EliteLevels_IncreaseLevel
+
+## EliteLevels_RerollCompleted
+
+## EliteLevels_Initialized_Info
+
+## FriendsListChanged
+
+## FriendsListResponse
+
+## PerkRespecTimerReset
+
