@@ -8,7 +8,7 @@
 ## GSS
 
 ### Routed / Unnamed
-See [Networked Views](themeldingwars/Documentation/wiki/Views%2C-Updates-and-Keyframes)
+See [Networked Views](/themeldingwars/Documentation/wiki/Views%2C-Updates-and-Keyframes)
 
 ### Generic
 [[Messages Generic]]
