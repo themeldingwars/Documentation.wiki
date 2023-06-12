@@ -30,6 +30,7 @@
     - [[Jingle]]
     - [[Matrix Connection Test Step Through|Matrix-Connection-Test]]
     - [[Packets]]
+    - [[Messages]]
     - [[Networked Views|Views,-Updates-and-Keyframes]]
 - [[Game Systems]]
     - [[Aptitude]]
