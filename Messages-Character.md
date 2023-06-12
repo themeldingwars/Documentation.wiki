@@ -184,21 +184,27 @@
 ## SetDialogTag
 
 ## SetEffectsFlag
+* Sent from Character BaseController when the local player toggles the flashlight.
 
 ## AnimationUpdate
 
 ## SelectLoadout
+* Sent from Character BaseController when the local player selects a loadout from a battleframe station.
+* There does not seem to be any specific response, the server can just update the data of the Character.
 
 ## CallForHelp
+* Sent from Character BaseController when the local player is downed and presses E to call for help.
 
 ## AbortCampaignMission
 * Send by client when UI triggers `Player.AbortCampaignMission(missionId)`
+* The server can use the received time to send [CalledForHelp](#calledforhelp) on remote Character ObserverView.
 
 ## TryResumeTutorialChain
 
 ## DebugMission
 
 ## AssignBounties
+* Sent by the client when the player presses join group bounty.
 
 ## AbortBounty
 
@@ -247,12 +253,15 @@
 ## QueueUnstuck
 
 ## VehicleCalldownRequest
+* Sent from Character BaseController when the local player tries to calldown a vehicle. 
 
 ## DeployableCalldownRequest
+* Sent from Character BaseController when the local player tries to calldown a deployable. 
 
 ## DeployableHardpointSelection
 
 ## ResourceNodeBeaconCalldownRequest
+* Sent from Character BaseController when the local player tries to calldown a thumper. 
 
 ## FindNearbyResourceAreas
 
@@ -261,6 +270,8 @@
 ## UpdateChatPartyMembers
 
 ## ClientQueryInteractionStatus
+* Sent from Character BaseController when the local player is near possibly interactable entities.
+* The server can respond with [AddOrUpdateInteractives](#addorupdateinteractives) or [RemoveInteractives](#removeinteractives).
 
 ## ResourceLocationInfosRequest
 
@@ -275,6 +286,7 @@
 ## AiSignal
 
 ## NonDevDebugCommand
+* Sent by the client when certain cvars are changed, for example when `debuglag.networkDev` is activated.
 
 ## UpdateShoppingList
 
@@ -286,6 +298,7 @@
 * Sent by the client when executing `network.interpolationDelay` in the console.
 
 ## RequestRespawn
+* Sent from Character BaseController when the local player has been downed and the state allows them to request respawn.
 
 ## RequestTransfer
 
