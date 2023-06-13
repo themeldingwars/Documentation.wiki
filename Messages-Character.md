@@ -317,14 +317,19 @@
 ## UnslotAllModulesRequest
 
 ## SlotGearRequest
+* Sent from Character BaseController when player drags an item into a loadoutslot in the inventory loadout (UI function `Player.RequestSlotGear`).
+* The server can respond with [SlotGearResponse](#slotgearresponse).
 
 ## SlotVisualRequest
 
 ## SlotVisualMultiRequest
+* Sent from Character BaseController when player accepts visuals in Battleframe Garage. (UI function `Player.RequestSlotVisuals` ?)
+* The server can respond with [SlotVisualMultiResponse](#slotvisualmultiresponse).
 
 ## RequestSelfRevive
 
 ## RequestTeleport
+* Sent from Character BaseController when player requests to teleport to an outpost on the world map (UI function `Player.RequestTeleport`).
 
 ## RequestFrameLevelReset
 
@@ -337,6 +342,7 @@
 ## JobLedgerOperation
 
 ## SeatChangeRequest
+* Sent from Character BaseController when player tries to swap seats in a vehicle.
 
 ## RequestTrackerUpdate
 
@@ -382,6 +388,7 @@
 ## ExecuteTinkeringPlan
 
 ## VendorPurchaseRequest
+* Sent from Character BaseController when player tries to purchase an item at a vendor. UI function `Game.RequestVendorPurchase`.
 
 ## TutorialEventTriggeredCmd
 
