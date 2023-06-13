@@ -423,12 +423,15 @@
 ## TookDebugWeaponHitPublic
 
 ## TookDebugWeaponHit
+* Sent to Character BaseController to provide data for `debugweapon` command.
 
 ## DebugWeaponStats
 
 ## RewardInfo
+* Sent to Character BaseController to generate XP floating text.
 
 ## ProgressionXpRefresh
+* Sent to Character BaseController to provide xp and level for all frames.
 
 ## ReceivedDeferredXP
 
@@ -441,10 +444,16 @@
 ## RaiaNPCDebugging
 
 ## WeaponProjectileFired
+* Can be sent to Character CombatView to trigger a projectile. The receiving clients will presume it is fired with the weapon equipped at the time.
+* Related to [FireWeaponProjectile](#fireweaponprojectile).
 
 ## AbilityProjectileFired
+* Can be sent to Character CombatView to trigger a projectile with any ammo type.
+* Related to [FireWeaponProjectile](#fireweaponprojectile).
 
 ## ProjectileHitReported
+* Can be sent to Character CombatView.
+* Related to [ReportProjectileHit](#reportprojectilehit). See more notes there.
 
 ## Stumble
 
@@ -453,36 +462,52 @@
 ## ProximityTextChat
 
 ## JumpActioned
+* Can be sent to Character ObserverView. Triggers a jump animation.
 
 ## JumpRolled
 
 ## Respawned
+* Can be sent to Character ObserverView.
 
 ## CalledForHelp
+* Can be sent to Character ObserverView.
+* Related to [CallForHelp](#callforhelp)
 
 ## TookHit
+* Sent to Character CombatController when the local player takes damage.
 
 ## AlmostHit
 
 ## DealtHit
+* Sent to Character CombatController when the local player deals damage to other targets.
+* Triggers floating combat text.
+* Has optimizations that allow "repeating" previously sent hits if the data would be the same.
 
 ## Killed
 
 ## WarnLockTargeted
 
 ## CurrentPoseUpdate
+* Sent to Character ObserverView to update remote pose.
 
 ## ConfirmedPoseUpdate
+* Sent to Character BaseController to update local pose.
 
 ## PublicDebugMovementUpdate
 
 ## ForcedMovement
+* Sent to Character CombatController to trigger predefined adjustments/behavior to pose.
+* There are ~13 types.
+* Type 1 allows directly forcing pos, dir and vel to desired values (good for teleportation).
+* Type 5 forces vel to desired values and is used to launch the player before enabling glider.
 
 ## ForcedMovementCancelled
 
 ## GrappleClimbPermission
 
 ## AbilityActivated
+* Sent to Character CombatController to confirm ability activation.
+* InstantActivationCommand is a good sender.
 
 ## AbilityFailed
 
@@ -497,26 +522,36 @@
 ## PublicDialog
 
 ## AddOrUpdateInteractives
+* Sent to Character CombatController to make entities interactable for the local player.
 
 ## RemoveInteractives
+* Sent to Character CombatController to make remove previously interactable entities for the local player.
 
 ## InteractionProgressed
 
 ## InteractionCompleted
+* Sent to Character CombatController to indicate an interaction the local player interaction is completed.
 
 ## InteractedWithProgressed
 
 ## InteractedWithCompleted
 
 ## InventoryUpdate
+* Sent to Character BaseController, for both the initial full-state transfer of inventory data, as well as for subsequent updates.
+* Notably this also includes Loadouts, the items equipped by the players frames.
 
 ## UnlocksUpdate
+* Sent to Character BaseController for bot the initial full-state transfer of unlocks data, as well as for subsequent updates.
+* Unlocks covers a wide range, including character slots, supporter packs, missions, and the general "certificates".
 
 ## WorkbenchUpdate
 
 ## SimulateLootPickup
+* Sent to Character BaseController when the local player loots an item.
+* Related to [CollectLoot](#collectloot)
 
 ## DisplayRewards
+* Sent to Character BaseController to trigger a Reward Screen hud note.
 
 ## TrackerEvent
 
@@ -587,12 +622,14 @@
 ## LootDistributionCompletionEvt
 
 ## ForcedWeaponSwap
+* Sent to Character CombatController to switch to another equipped weapon. Useful during loadout changes.
 
 ## ChatPartyUpdate
 
 ## BagInventoryUpdate
 
 ## LevelUpEvent
+* Sent to Character BaseController when the local player levels up. Triggers fx and hud notes.
 
 ## FactionReputationUpdate
 
