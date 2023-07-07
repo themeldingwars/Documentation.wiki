@@ -194,10 +194,10 @@
 
 ## CallForHelp
 * Sent from Character BaseController when the local player is downed and presses E to call for help.
+* The server can use the received time to send [CalledForHelp](#calledforhelp) on remote Character ObserverView.
 
 ## AbortCampaignMission
 * Send by client when UI triggers `Player.AbortCampaignMission(missionId)`
-* The server can use the received time to send [CalledForHelp](#calledforhelp) on remote Character ObserverView.
 
 ## TryResumeTutorialChain
 
