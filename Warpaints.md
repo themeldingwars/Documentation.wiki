@@ -69,7 +69,7 @@ function ffColorCompressAndCombine(argb_light, argb_dark) {
 ## Warpaint Palette Application
 
 ### Chassis
-We have we have 7 colors for each palette, and we know the Chassis/Battleframe uses an array of 7 colors in the network views.
+We have 7 colors for each palette, and we know the Chassis/Battleframe uses an array of 7 colors in the network views.
 
 Digging into the UI we can find the following names for the Chassis/Battleframe, and assume they are in the appropriate order:
 ```
