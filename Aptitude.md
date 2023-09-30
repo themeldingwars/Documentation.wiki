@@ -122,8 +122,8 @@ Status effects effectively work as functions or miniature scripts, and the **app
 In our branch command, we have the RequireHasEffectCommand as the condition, and in the else chain, we have ImpactApplyEffectCommand.
 These commands are both related to status effects.
 The RequireHasEffectCommand with id `1494697` has the *effect_id* `788` and the *negate* `1`.
-The command normally checks if we have the effect or not, in this case the result is negated so it's a check to see if we don't have it.
-In the case where we don't have the effect applied, we proceed in to the else chain with the ImpactApplyEffectCommand.
+Because negate is `1`, this command could be said to return true if we do not have the effect on our character, and we proceed into the then_chain.
+In the case where we do have the effect applied, we land in the else chain with the ImpactApplyEffectCommand.
 This command applies a status effect. If we lookup the command in this instance, `1494702`, we find that it will apply the effect with id `11589`.
 
 We can then look up the effect id  `11589` in table `apt::StatusEffectData`, to find that it specifies an `apply_chain` with id `1102440`. This of course means an additional chain of commands that should execute when this effect is applied. 
