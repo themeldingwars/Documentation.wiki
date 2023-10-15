@@ -233,6 +233,7 @@
 ## ListAchievements
 
 ## RequestAchievementStatus
+* Sent by the client via the UI function `Player.GetAchievementInfo`
 
 ## RequestAllAchievements
 
