@@ -266,9 +266,11 @@
 
 ## FindNearbyResourceAreas
 * Sent from Character BaseController when local player uses a scan hammer.
+* Presumably related to [FoundResourceAreas](#foundresourceareas)
 
 ## GeographicalReportRequest
 * Sent from Character BaseController when local player uses a scan hammer.
+* Related to [GeographicalReportResponse](#geographicalreportresponse)
 
 ## UpdateChatPartyMembers
 
@@ -568,7 +570,9 @@
 ## FoundResourceAreas
 
 ## GeographicalReportResponse
-* Sent to Character BaseController in response to [GeographicalReportRequest](#geographicalreportrequest). Triggers the UI event `ON_RESOURCE_SCAN_REPORT`.
+* Sent to Character BaseController in response to [GeographicalReportRequest](#geographicalreportrequest).
+* Triggers the UI event `ON_RESOURCE_SCAN_REPORT` if valid is true.
+* Triggers the UI event `ON_RESOURCE_SCAN_FAILED` if valid is false.
 
 ## ResourceLocationInfosResponse
 
