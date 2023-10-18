@@ -265,8 +265,10 @@
 * Sent from Character BaseController when the local player tries to calldown a thumper. 
 
 ## FindNearbyResourceAreas
+* Sent from Character BaseController when local player uses a scan hammer.
 
 ## GeographicalReportRequest
+* Sent from Character BaseController when local player uses a scan hammer.
 
 ## UpdateChatPartyMembers
 
@@ -566,6 +568,7 @@
 ## FoundResourceAreas
 
 ## GeographicalReportResponse
+* Sent to Character BaseController in response to [GeographicalReportRequest](#geographicalreportrequest). Triggers the UI event `ON_RESOURCE_SCAN_REPORT`.
 
 ## ResourceLocationInfosResponse
 
