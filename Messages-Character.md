@@ -561,6 +561,7 @@
 ## PriorityTargetSet
 
 ## ResourceNodeCompletedEvent
+* Sent to Character BaseController. Triggers the UI event `ON_RESOURCE_NODE_YIELD`.
 
 ## FoundResourceAreas
 
