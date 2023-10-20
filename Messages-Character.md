@@ -566,6 +566,8 @@
 
 ## ResourceNodeCompletedEvent
 * Sent to Character BaseController. Triggers the UI event `ON_RESOURCE_NODE_YIELD`.
+* Results can also be retrieved with the UI function `Game.GetResourceNodeCompleteResults`.
+* Seems kinda legacy.
 
 ## FoundResourceAreas
 
