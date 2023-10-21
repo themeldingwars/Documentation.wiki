@@ -279,6 +279,8 @@
 * The server can respond with [AddOrUpdateInteractives](#addorupdateinteractives) or [RemoveInteractives](#removeinteractives).
 
 ## ResourceLocationInfosRequest
+* Sent from Character BaseController when the UI function `Game.RequestKnownResourceLocations` is called (at least on the first call).
+* Related to [ResourceLocationInfosResponse](#resourcelocationinfosresponse)
 
 ## DuelRequest
 
