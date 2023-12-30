@@ -18,6 +18,7 @@
     - [[SDB Table Contents]]
     - [[URLs]]
     - [[Zones]]
+    - [[Running-on-Linux---Steam-Deck]]
 - [[Formats]]
     - [[Animation|Formats#animation]]
     - [[Audio|Formats#audio]]
