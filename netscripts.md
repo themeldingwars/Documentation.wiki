@@ -139,7 +139,6 @@ local function ShowPacketStats()
 end
 
 register_menu("Firefall Packet Stats", ShowPacketStats, MENU_TOOLS_UNSORTED)
-0Trackers
 ```
 
 ## Message flow
