@@ -110,3 +110,17 @@ public readonly struct EntityGuid
     }
 }
 ```
+
+## Type (typecode)
+When guids are used in network messages, the type used is often defined in an enum present in the game client identifying different kinds of network views. For reference, [see this list from client 1962.](https://github.com/themeldingwars/Sift/blob/master/Dumps/GSS/19551.json#L534-L588).
+
+But guids are also used for things that do not have a network view (like Armies) and in scenarios outside the network protocol (like WebAPI requests).
+For example, when the client sends a request to the WebAPI route that includes a Character, it uses 0xFE as the type.
+
+The following is our hypothetical list of these:
+```
+0xFB - Instance/World/Zone
+0xFC - Army
+0xFD - Item
+0xFE - Character
+```
