@@ -158,7 +158,7 @@ The client does not communicate the attempt to activate a calldown where the pla
 
 ### Command and Chain Results
 
-The presence of certain logic commands makes it clear that the execution of a command, as well as the execution of a chain, should be treated as thought it has an outcome of either sucess or failure.
+The presence of certain logic commands makes it clear that the execution of a command, as well as the execution of a chain, should be treated as thought it has an outcome of either success or failure.
 
 However, given the existence of commands like "UpdateAndWait" and ReturnCommand, there could be more states to consider as well.
 
@@ -202,7 +202,7 @@ LogicOrCommand specifies an a_chain and a b_chain.
 It seems to be correct to execute both a_chain and b_chain, and then take the OR result of the two chains to determine success or failure of the source command.
 
 LogicOrChainCommand specifies just a chain.
-Here, it seems to be appropriate to execute the commands of the chain, treating the result of each command as part of the OR operation. If the first command succeeds, exit early. If it fails, execute the next one. The result of the final command is the result of the chain, e.g. any success turns into success and all failed is failed. If the parameter "always_success" is specified, then the reuslt of the source command is success regardless of what happened during the execution of the chain commands.
+Here, it seems to be appropriate to execute the commands of the chain, treating the result of each command as part of the OR operation. If the first command succeeds, exit early. If it fails, execute the next one. The result of the final command is the result of the chain, e.g. any success turns into success and all failed is failed. If the parameter "always_success" is specified, then the result of the source command is success regardless of what happened during the execution of the chain commands.
 
 LogicAndChainCommand, specifies just a chain. Execute the chain as per normal, but also implement the always_success param like above.
 
@@ -230,4 +230,4 @@ NamedVars, appear to be something that should persist even outside of the initia
 
 With the RegisterClientProximityCommand executed, the client will report "LocalProximityAbilitySuccess" (for local player) or "RemoteProximityAbilitySuccess" (other players) to the server if the proximity conditions specified in the command are fulfilled.
 
-This is used with glider and jump pad deployables for example. Their spawn ability chain executes these commands and then the client will by itself report if a player comes near enough to them. The command params then specify an ability or chain that should run if the proximity success is triggered, causing an ability to be activated on the player if they walk close enough to the deployable
+This is used with glider and jump pad deployables for example. Their spawn ability chain executes these commands and then the client will by itself report if a player comes near enough to them. The command params then specify an ability or chain that should run if the proximity success is triggered, causing an ability to be activated on the player if they walk close enough to the deployable.
