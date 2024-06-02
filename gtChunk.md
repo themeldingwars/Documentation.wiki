@@ -175,9 +175,9 @@ The following nodes occur as part of the data blocks.
 | Name               | ID                  | Description                    |
 | ------------------ | ------------------- | ------------------------------ |
 | CHUNK_TERRAIN      | `0x040100` (262400) | Contains child nodes for the visual representation of the base terrain. |
-| CHUNK_COLLISION1   | `0x040101` (262401) | Only appears on LOD 3. Collision data for terrain and static objects. One node per SubChunk. |
-| CHUNK_COLLISION3   | `0x040103` (262403) | Only appears on LOD 3. Additional collision data, possibly for invisible blockers. |
-| CHUNK_COLLISION2   | `0x040105` (262405) | Only appears on LOD 3. Additional collision data, for water volumes and maybe more. |
+| [CHUNK_COLLISION1](https://github.com/themeldingwars/Documentation/wiki/ENWF)   | `0x040101` (262401) | Only appears on LOD 3. Collision data for terrain and static objects. One node per SubChunk. |
+| [CHUNK_COLLISION3](https://github.com/themeldingwars/Documentation/wiki/ENWF)   | `0x040103` (262403) | Only appears on LOD 3. Additional collision data, possibly for invisible blockers. |
+| [CHUNK_COLLISION2](https://github.com/themeldingwars/Documentation/wiki/ENWF)   | `0x040105` (262405) | Only appears on LOD 3. Additional collision data, for water volumes and maybe more. |
 | CHUNK_PROP         | `0x040200` (262656) | Contains child nodes for additional elements to add such as lights, particle effects, audio, statically placed monster models, etc.  |
 | CHUNK_WATER        | `0x040208` (262664) | Visual representation of certain water elements local to the chunk. |
 | [[CHUNK_GEOMETRY]]     | `0x040210` (262672) | Visual representation of static objects. Data within the nodes is split into 64 segments representing the full chunk area. At low LOD a single node will contain all segments while at higher LOD the nodes are split out over the SubChunks only containing their respective segments. |
