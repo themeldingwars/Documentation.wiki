@@ -22,7 +22,7 @@ Load order of chunk from client:
 # Format
 The chunk format contains a small index of data at the top followed by several compressed blocks of data.
 
-The index is parsed on map load, and contain references to the compressed blocks of data that it contains are stored.
+The index is parsed on map load, and the offsets of the compressed blocks of data are stored.
 
 The compressed blocks represent chunk data at different levels of detail, and are loaded and unloaded on demand.
 
