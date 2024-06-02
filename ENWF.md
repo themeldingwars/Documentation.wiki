@@ -34,7 +34,7 @@ The parsing requires version to be `3` and revision to be less than `3` in order
 
 ### Id
 
-We don't know if id is correct, but it seems to be a unique value based on analyzing all of the chunk data in 1962.
+We don't know if id is correct, but it seems to be a unique value based on analyzing all of the chunk data in 1962. (TODO: Double check).
 
 ### Material Ids and Storage Items
 
