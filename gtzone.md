@@ -1,31 +1,23 @@
-[[gtzone]] files are used in association with [[worldDir]] and [[gtchunk]] files.
+In earlier versions of the game, the game shipped with .gtzone files instead of [[.zone|zone]] as seen later.
 
-Zones files each contain a timestamp that must match the server timestamp or an error will be thrown.
+V1189 shipped both `12.zone` and `12.gtzone`, while V1297 shipped `0.zone` without a .gtzone equivalent.
 
-All findings are currently based on Build 1189. Builds 1234 - pre1297 use a Modified Version 7 when compared to 1189 Version 7 files. Builds 1297 and newer use Version 8 which appears to be either the same as Modified 7 or pretty similar to it. If identical unsure why the Version number would have taken so long to be changed.
+The last version known to be using .gtzone is V1297. From V1384 all zones are .zone.
+
+The .gtzone format appears practically identical to [[.zone|zone]], the differences are in the layer/node formats where some are slightly different in these older versions.
 
 ## Versions
 
 - Firefall V1189 R29521v2 Client uses GTZone Version 7
 - Firefall V1297 R36412 Client uses GTZone Version 8
 
+Builds 1234 - pre1297 use a Modified Version 7 when compared to 1189 Version 7 files. Builds 1297 and newer use Version 8 which appears to be either the same as Modified 7 or pretty similar to it. If identical unsure why the Version number would have taken so long to be changed.
+
 ## Format
 
-```
-5A 4F 4E 45 07 00 00 00
-Z  O  N  E  7  0  0  0
+See [[.zone format|https://github.com/themeldingwars/Documentation/wiki/zone#format]]
 
-Type char[4] = 'ZONE'
-Version int32 = 7
-12 Bytes of unknown
-MapName String = 'OCT: Sabotage' //terminated with nullCharacter
-17 Occurrences of Hex ED125BED125AED12 //the byte this ends at is not always consistent but tends to be 1126 - no idea why. The Melding Layer Properties begin now though
-MeldingLayerSize int32 = 57
-4 Bytes of unknown
-MeldingLayerName String = 'New Eden Melding 02' //terminated with nullCharacter
-23 Bytes of unknown
-PerimeterName String = 'perimeter 01' //terminated with nullCharacter
-```
+## Strings
 
 ```
 Could not load zone: ZonePath not found in ini file.
