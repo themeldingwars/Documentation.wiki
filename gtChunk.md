@@ -1,6 +1,11 @@
-[[gtChunk]] files are used along with [[gtZone]] and [[worldDir]] files. They contain a version that must match the version the game is expecting.
+.gtchunk files are used along with [[zone]] / [[gtzone]] and [[worldDir]] files.
+
+They represent chunks, a playable piece of the game world.
+
+They contain a version that must match the version the game is expecting.
 
 A Chunk is made up of node layers and those nodes can have sub layers. Some nodes are compressed as well.
+
 
 <details>
 Load order of chunk from client:
@@ -17,12 +22,12 @@ Load order of chunk from client:
 # Format
 The chunk format contains a small index of data at the top followed by several compressed blocks of data.
 
-The index is parsed on map load, and the references to the compressed blocks of data that it contains are stored.
+The index is parsed on map load, and contain references to the compressed blocks of data that it contains are stored.
 
-The blocks represent chunk data at different levels of detail, and are loaded and unloaded on demand.
+The compressed blocks represent chunk data at different levels of detail, and are loaded and unloaded on demand.
 
 <details>
-  <summary>Although ultimately the index lists the data offsets, the chunks all store the data in the following order: </summary>
+  <summary>The chunks all store the data in the following order, with offsets included in the index: </summary>
   
   | Data                    |
   | ----------------------- |
