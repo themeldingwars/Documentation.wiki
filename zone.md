@@ -3,6 +3,8 @@ A Zone in Firefall represents an area that you play in, eg New Eden, Devils Tusk
 The world data is defined in [[chunk|gtChunk]] files and the Zone file primarily contains additional data that apply for the whole area.
 It also references the chunks that should be loaded. Multiple zones can use the same chunks.
 
+Zones files contain a timestamp that must [[match the server|https://github.com/themeldingwars/AeroMessages/blob/master/AeroMessages/Matrix/V25/EnterZone.cs#L13]], or an error will be thrown and the client will not connect.
+
 ## Getting the chunks
 The chunks used for a zone can be retrieved either from the Zone file or from the [[SDB]] using the `dbzonemetadata::ZoneChunkLinker` table.
 
