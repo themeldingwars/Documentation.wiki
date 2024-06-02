@@ -51,7 +51,7 @@ Instead, using `AssetCc2.exe` from Havok SDK, you can convert this data to `.xml
 
 ## Usage
 
-The format is used for 4 different layer types in the [zone] and [gtChunk] files.
+The format is used for 4 different layer types in the [[zone]] and [[gtChunk]] files.
 
 ### Chunk Usage
 
