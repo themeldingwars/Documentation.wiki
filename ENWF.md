@@ -64,7 +64,7 @@ These layers only appear on SubChunks of LOD 3 and at most once per SubChunk.
 
 Each SubChunk on this LOD always has the `CHUNK_COLLISION1` layer.
 This layer appears to contain the primary collision data for the world.
-Withing the Tagfile `hkpExtendedMeshShape` entries, Triangle Subparts and the UserData field reference the vertex and indice blocks.
+Within the Tagfile `hkpExtendedMeshShape` entries, Triangle Subparts and the UserData field reference the vertex and indice blocks.
 
 Some SubChunks also have `CHUNK_COLLISION2` and or `CHUNK_COLLISION3` layers.
 These layers seem to not provide any vertex and indice blocks, relying on the materials and the tagfile shapes.
