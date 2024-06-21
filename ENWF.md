@@ -38,8 +38,8 @@ We don't know if id is correct, but it seems to be a unique value based on analy
 
 ### Material Ids and Storage Items
 
-The material ids and storage items are all named from clearly indicated error messages present in the client, so these names are 100%.
-It seems like all storage items are only present in revision `2`. (TODO: Double check and document which version is different).
+The material ids and storage items are all named from clearly indicated error messages present in the client.
+Storage items are not present in revision `0`. They are present in revision `2`. (TODO: Research when the revision changed)
 
 ### Havok Binary Tagfile
 
