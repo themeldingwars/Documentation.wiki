@@ -52,6 +52,7 @@
     - [[Physics|Tools#physics]]
 - [[Client Dumps]]
     - [[V1189|Client Dumps#V1189]]
-    - [[V1287|Client Dumps#V1287]]
+    - [[V1265|Client Dumps#V1265]]
+    - [[V1297|Client Dumps#V1297]]
     - [[V1334|Client Dumps#V1334]]
     - [[V1962|Client Dumps#V1962]]
