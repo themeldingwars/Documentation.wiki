@@ -1,6 +1,6 @@
 The following are all the cvars used in the Firefall V1189 R29521v2 Client.
 
-Syntax displayed is **< cvar name >** = **< default / example value >**
+Syntax displayed is **< cvar name >** = **< default / example value >** - **< description text >**
 
 ```
 aag.acquireDistance = "40" - distance at when aag.acquireTime is reduced by half
