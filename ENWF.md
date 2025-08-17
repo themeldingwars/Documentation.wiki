@@ -56,9 +56,9 @@ The format is used for 4 different layer types in the [[zone]] and [[gtChunk]] f
 ### Chunk Usage
 
 Within chunks, the format is used to parse 3 different layer types (names pending):
-* `CHUNK_COLLISION1` (0x040101)
-* `CHUNK_COLLISION2` (0x040105)
-* `CHUNK_COLLISION3` (0x040103)
+* `CHUNK_COLLISION1` (0x040101) (staticGeometryCollision?)
+* `CHUNK_COLLISION2` (0x040105) (waterCollision?)
+* `CHUNK_COLLISION3` (0x040103) (movementBlockerCollision?)
 
 These layers only appear on SubChunks of LOD 3 and at most once per SubChunk.
 
