@@ -90,7 +90,8 @@
 ## NpcVoxelInfo
 
 ## DebugDrawInfo
-* It seems the handler creates a for loop with `0xe` iterations but then does nothing inside of it?
+* The client handler (1962, 1946 and 1931) creates an empty for loop with `0xe` iterations, so it seems this code is stripped from the release.
+* Given that it appears to have been added around 1931, perhaps this debug message was specifically related to the performance issues the 1.6 release had in Sertao, with the large chosen ship model appearing there.
 
 ## NpcDevCmdResponse
 
