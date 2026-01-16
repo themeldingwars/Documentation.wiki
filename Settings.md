@@ -3,3 +3,4 @@
 * [[hotfix.ini]]
 * [[preview.ini]]
 * [[gcconfig.ini]]
+* [[.wedge]]
