@@ -43,6 +43,7 @@
     - [[hotfix.ini]]
     - [[preview.ini]]
     - [[gcconfig.ini]]
+    - [[.wedge]]
 - [[Tools]]
     - [[Audio|Tools#audio]]
     - [[Gameplay|Tools#gameplay]]
