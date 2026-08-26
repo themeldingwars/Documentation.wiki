@@ -44,14 +44,16 @@ S 🖧 Means this message came from the server. </br>
 
 ## 1: C 🖥️ - POKE
 ```
-[uint]          [char * 4]      [uint]
-SocketID        MsgID           Protocol Version
------------     -----------     -----------
-00 00 00 00     50 4F 4B 45     00 04 5B A3
-0               POKE            2740651008
+[uint]          [char * 4]      [ushort]        [ushort]
+SocketID        MsgID           ???             Protocol Version
+-----------     -----------     -----------     -----------
+00 00 00 00     50 4F 4B 45     00 04           5B A3
+0               POKE            4               41819
 ```
 
-The client send a POKE Jack message with the protocol version that it is using.
+The client send a POKE Jack message with the protocol version (Matrix messages) that it is using.
+The unknown value is 2 between beta-1189 and beta-1384, after that it becomes 4.
+It is likely some other version number.
 
 ## 2: S 🖧 - HEHE
 ```
