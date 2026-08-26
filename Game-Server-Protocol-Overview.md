@@ -74,10 +74,10 @@ KISS        ->
 Below are the packets send and received as part of the handshake.
 ### POKE (Client)
 ```cpp
-[uint]         [char[4]]      [uint]
-----------     -----------    ----------------
-SocketID        Id for msg    Protocol Version
-00 00 00 00     50 4F 4B 45   00 04 B9 68
+[uint]         [char[4]]      [ushort]       [ushort]
+----------     -----------    -----------    ----------------
+SocketID        Id for msg    ???            Protocol Version
+00 00 00 00     50 4F 4B 45   00 04          B9 68
 ```
 
 ### HEHE (Server)
