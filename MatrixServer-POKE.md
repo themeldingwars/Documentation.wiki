@@ -1,5 +1,6 @@
 	[MessageID("POKE")]
 	struct Poke {
 		MatrixPacketHeader BaseHeader;
-		uint ProtocolVersion;
+                ushort Unk;
+		ushort ProtocolVersion;
 	}
