@@ -9,6 +9,10 @@
 - [[bnk]]
 - [[wem]]
 
+## Debug
+
+- [[Debug Traces]]
+
 ## Game Data
 
 - [[nsr]]
@@ -24,6 +28,7 @@
 - [[vtex]]
 - [[vtex_idx]]
 - [[CZI]]
+- [[lowmiptextures]]
 
 ## Map
 

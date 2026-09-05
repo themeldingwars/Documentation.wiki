@@ -22,6 +22,7 @@
 - [[Formats]]
     - [[Animation|Formats#animation]]
     - [[Audio|Formats#audio]]
+    - [[Debug|Formats#debug]]
     - [[Game Data|Formats#game-data]]
     - [[Graphics|Formats#graphics]]
     - [[Map|Formats#map]]
