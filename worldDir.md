@@ -5,23 +5,30 @@ zone. They live next to the zone files as `<zoneId>.worldDir`.
 
 - [worldDir.bt](https://github.com/themeldingwars/Documentation/blob/master/010%20Templates/worldDir.bt)
 
+## Implementations
+
+- FauFau reads it
+
 ## Format
 
 Little endian. Strings are stored as a `uint32` length **including** the null terminator,
 followed by the characters and that terminator.
 
+The header and every tile are layers like the ones of the [[zone]], without the marker: a
+`uint32` layer id and a `uint32` length. The header is layer `0`, a tile is layer `100`.
+
 ### Header
 
-| Field            | Type      | Notes                                                                     |
-| ---------------- | --------- | ------------------------------------------------------------------------- |
-| `unkZero`        | `uint32`  | Always `0`                                                                |
-| `headerLength`   | `uint32`  | Size of the header, not counting these first 8 bytes                      |
-| `magic`          | `char[4]` | `WMAP`                                                                    |
-| `version`        | `int32`   | `3` in the files we have                                                  |
-| `numTiles`       | `int32`   | Number of tiles that follow                                               |
-| `isDataEmbedded` | `uint8`   | See [Embedded tile data](#embedded-tile-data)                             |
+| Field            | Type      | Notes                                                                                                                         |
+| ---------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `layerId`        | `uint32`  | `0`, the header layer                                                                                                         |
+| `headerLength`   | `uint32`  | Layer length, the size of the header not counting these first 8 bytes                                                         |
+| `magic`          | `char[4]` | `WMAP`                                                                                                                        |
+| `version`        | `int32`   | `3` in the files we have                                                                                                      |
+| `numTiles`       | `int32`   | Number of tiles that follow                                                                                                   |
+| `isDataEmbedded` | `uint8`   | See [Embedded tile data](#embedded-tile-data)                                                                                 |
 | `path`           | `string`  | Build machine path the map was baked from, e.g. `\\s-us-nfs-3\ToolsData\Environments\stabilization\BakedData\all_users\world` |
-| `fileSize`       | `uint32`  | Size of the header plus all tile records, i.e. where the embedded data starts |
+| `fileSize`       | `uint32`  | Size of the header plus all tile records, i.e. where the embedded data starts                                                 |
 
 Older descriptions of this file read `numTiles` as a single byte followed by an unknown
 `int32`. That happens to produce the right tile count for small maps because the count is
@@ -29,17 +36,21 @@ little endian, but it is wrong, and it hides `isDataEmbedded`.
 
 ### Tile
 
-| Field        | Type       | Notes                                                                    |
-| ------------ | ---------- | ------------------------------------------------------------------------ |
-| `unk1`       | `uint32`   | `100` in every file looked at so far                                     |
-| `tileLen`    | `uint32`   | Size of the rest of this tile record, `61 + len(fileName)`               |
-| `fileName`   | `string`   | e.g. `5_10_0000259802_opt.worldMap`                                      |
-| `dataOffset` | `uint32`   | Offset of this tile's [[worldMap]] data, `0` when not embedded           |
-| `dataLength` | `uint32`   | Length of that data                                                      |
-| `cubemapId`  | `uint32`   | Cube face, the first part of the file name                               |
-| `zoomLvl`    | `uint32`   | Zoom level, the second part of the file name                             |
-| `entryId`    | `uint32`   | The third part of the file name                                          |
-| `corners`    | `float[9]` | Three vectors, the same three that appear in the [[worldMap]] header      |
+| Field        | Type       | Notes                                                                        |
+| ------------ | ---------- | ---------------------------------------------------------------------------- |
+| `layerId`    | `uint32`   | `100`, the tile layer                                                        |
+| `tileLen`    | `uint32`   | Layer length, the size of the rest of this tile record, `61 + len(fileName)` |
+| `fileName`   | `string`   | e.g. `5_10_0000259802_opt.worldMap`                                          |
+| `dataOffset` | `uint32`   | Offset of this tile's [[worldMap]] data, `0` when not embedded               |
+| `dataLength` | `uint32`   | Length of that data                                                          |
+| `cubemapId`  | `uint32`   | Cube face, the first part of the file name                                   |
+| `zoomLvl`    | `uint32`   | Zoom level, the second part of the file name                                 |
+| `entryId`    | `uint32`   | The third part of the file name                                              |
+| `boundsMin`  | `float[3]` |                                                                              |
+| `boundsMax`  | `float[3]` |                                                                              |
+| `originX`    | `float`    | X of the tile's corner                                                       |
+| `originY`    | `float`    | Y of the tile's corner                                                       |
+| `size`       | `float`    | Edge length of the tile                                                      |
 
 The three ids reproduce the file name exactly:
 
@@ -50,15 +61,14 @@ The three ids reproduce the file name exactly:
 so a `.worldDir` can be converted between the embedded and non-embedded forms without
 inventing names.
 
-The `corners` are three `float[3]` vectors. In practice they look like a bounding box plus a
-size vector, for example for a 1024 unit tile:
+The nine floats are the bounds of the tile, then its origin and size, for example for a 1024 unit tile:
 
 ```
-(-512, -512, 0)   (512, 512, 0)   (-512, -512, 1024)
+boundsMin (-512, -512, 0)   boundsMax (512, 512, 0)   origin (-512, -512)   size 1024
 ```
 
-The third vector is not a third corner of that box, so treating all nine floats as an opaque
-transform is safer than assuming a meaning for each one.
+The [[worldMap]] header carries the same values, but in a different order: origin and size first,
+then the bounds. Older descriptions read both as three opaque vectors.
 
 ### Embedded tile data
 
@@ -97,5 +107,5 @@ ChunkDef: Pos: (x: 100, y: 89)
 
 Mapping that onto the fields above: `Unknown2: 97` is `headerLength`, `NumChunkDefs` plus
 `Unknown4` are `numTiles` and `isDataEmbedded`, `Unknown5: 590` is `fileSize`, `x: 100` and
-`y: 89` are `unk1` and `tileLen`, and `ChunkName1/2/3` are `cubemapId`, `zoomLvl` and
-`entryId`.
+`y: 89` are `layerId` and `tileLen`, `ChunkName1/2/3` are `cubemapId`, `zoomLvl` and
+`entryId`, and `x2` to `z4` are `boundsMin`, `boundsMax`, `originX`, `originY` and `size`.

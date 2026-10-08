@@ -32,9 +32,11 @@
 
 ## Map
 
+- [[bnv]]
 - [[tmtl]]
 - [[gtchunk]]
 - [[gtzone]]
+- [[scZone]]
 - [[worldDir]]
 - [[worldMap]]
 - [[zone]]

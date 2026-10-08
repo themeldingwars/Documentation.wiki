@@ -17,6 +17,8 @@ Builds 1234 - pre1297 use a Modified Version 7 when compared to 1189 Version 7 f
 
 See [[.zone format|https://github.com/themeldingwars/Documentation/wiki/zone#format]]
 
+Keep in mind that the header and layer details on that page (the timestamp in milliseconds, the name length including its terminator, the optional layer marker) were checked against the 1962 `.zone` files, not against `.gtzone` files.
+
 ## Strings
 
 ```

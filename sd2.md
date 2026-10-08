@@ -6,7 +6,7 @@ is why a name cracker like [Brutus](https://github.com/themeldingwars/Brutus) ex
 
 ## Implementations
 
-- Reader and Writer have been implemented in FauFau: [StaticDB.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/StaticDB.cs)
+- Reader and Writer have been implemented in FauFau: [StaticDB.cs](https://github.com/themeldingwars/FauFau/blob/master/FauFau/Formats/StaticDB.cs). It was checked against the 1297, 1623 and 1962 databases and the 1962 client.
 
 ## Tools
 
@@ -42,24 +42,28 @@ Header               128 bytes
 
 Always 128 bytes long.
 
-| Field           | Type        | Notes                                                       |
-| --------------- | ----------- | ----------------------------------------------------------- |
-| `magic`         | `uint32`    | `0xDA7ABA5E`                                                |
-| `version`       | `uint32`    | File version, `7` to `12`                                   |
-| `payloadSize`   | `uint32`    | Size of everything after the header                         |
-| `flags`         | `uint32`    | See [Flags](#flags)                                         |
-| `timestamp`     | `uint64`    | Unix epoch in **micro**seconds                              |
-| `firefallPatch` | `char[104]` | e.g. `beta-1869`, ascii, null terminated and zero padded    |
+| Field           | Type        | Notes                                                    |
+| --------------- | ----------- | -------------------------------------------------------- |
+| `magic`         | `uint32`    | `0xDA7ABA5E`                                             |
+| `version`       | `uint32`    | File version, `7` to `12`                                |
+| `payloadSize`   | `uint32`    | Size of everything after the header                      |
+| `flags`         | `uint32`    | See [Flags](#flags)                                      |
+| `timestamp`     | `uint64`    | Unix epoch in **micro**seconds                           |
+| `firefallPatch` | `char[104]` | e.g. `beta-1869`, ascii, null terminated and zero padded |
 
 ### Flags
 
-| Bit | Value  | Name             | Notes                                                            |
-| --- | ------ | ---------------- | ---------------------------------------------------------------- |
-| 0   | `0x01` | `ObfuscatedPool` | The payload is XOR obfuscated, see [Obfuscation](#obfuscation)   |
-| 1   | `0x02` | `BigEndian`      | Not seen set                                                     |
-| 2   | `0x04` | `Compressed`     |                                                                  |
-| 3   | `0x08` | `Client`         |                                                                  |
-| 4   | `0x10` | `Server`         |                                                                  |
+| Bit | Value  | Name             | Notes                                                                |
+| --- | ------ | ---------------- | -------------------------------------------------------------------- |
+| 0   | `0x01` | `ObfuscatedPool` | The whole payload is XOR obfuscated, see [Obfuscation](#obfuscation) |
+| 1   | `0x02` | `BigEndian`      | Not seen set                                                         |
+| 2   | `0x04` | `Compressed`     |                                                                      |
+| 3   | `0x08` | `Client`         | Every pool entry is XOR obfuscated with its key, see [Pool](#pool)   |
+| 4   | `0x10` | `Server`         |                                                                      |
+
+Note that the names are misleading. `ObfuscatedPool` covers the whole payload, while the pool
+entries are encrypted because of `Client`, which is what the 1962 client checks before it
+decrypts an entry.
 
 The value `13` seen in shipped client files is `ObfuscatedPool | Compressed | Client`.
 
@@ -97,27 +101,33 @@ After deobfuscation the payload starts with a small compression header, except o
 version `7` (build 1297) where the zlib stream starts immediately and the inflated size is not
 recorded anywhere.
 
-| Field          | Type      | Notes                                              |
-| -------------- | --------- | -------------------------------------------------- |
-| `inflatedSize` | `uint32`  | Size of the inflated data                          |
+| Field          | Type      | Notes                                               |
+| -------------- | --------- | --------------------------------------------------- |
+| `inflatedSize` | `uint32`  | Size of the inflated data                           |
 | `padding`      | `uint32`  | Always `0`, possibly the high half of a 64 bit size |
-| `zlibHeader`   | `byte[2]` | `78 01`, zlib deflate with low/no compression      |
+| `zlibHeader`   | `byte[2]` | `78 01`, zlib deflate with low/no compression       |
+
+The deflate data follows the zlib header and the stream ends with the usual 4 byte Adler-32.
+It was written with zlib's level 1. SharpCompress' `CompressionLevel.BestSpeed` produces the
+exact same deflate bytes for the 1962 payload, so a read and write round trip with it gives
+back the original file. `System.IO.Compression` inflates about twice as fast, but its deflate
+output differs from the original on every level.
 
 Everything below is an offset into the inflated buffer.
 
 ### Info sections
 
-| Field          | Type     | Notes                                |
-| -------------- | -------- | ------------------------------------ |
-| `memoryVersion`| `uint32` | `1000` or `1002`, see below          |
-| `tableCount`   | `uint16` | Number of tables                     |
+| Field           | Type     | Notes                       |
+| --------------- | -------- | --------------------------- |
+| `memoryVersion` | `uint32` | `1000` or `1002`, see below |
+| `tableCount`    | `uint16` | Number of tables            |
 
 Then `tableCount` `TableInfo` records:
 
 | Field               | Type     | Notes                                                                                   |
 | ------------------- | -------- | --------------------------------------------------------------------------------------- |
 | `id`                | `uint32` | Hash of the table name                                                                  |
-| `numBytes`          | `uint16` | Row stride. Always divisible by 4, and covers `numUsedBytes` plus the nullable bitfield  |
+| `numBytes`          | `uint16` | Row stride. Always divisible by 4, and covers `numUsedBytes` plus the nullable bitfield |
 | `numFields`         | `uint16` | Number of columns                                                                       |
 | `numUsedBytes`      | `uint16` | Bytes actually used by the field data of one row                                        |
 | `nullableBitfields` | `uint8`  | Number of bitfield bytes appended to each row, so `1` allows up to 8 nullable columns   |
@@ -136,10 +146,10 @@ padding and skip it, it is most likely a column that was removed without repacki
 
 Then `tableCount` `RowInfo` records:
 
-| Field       | Type     | Notes                                       |
-| ----------- | -------- | ------------------------------------------- |
-| `rowOffset` | `uint32` | Offset of the first row of this table       |
-| `rowCount`  | `uint32` | Number of rows                              |
+| Field       | Type     | Notes                                 |
+| ----------- | -------- | ------------------------------------- |
+| `rowOffset` | `uint32` | Offset of the first row of this table |
+| `rowCount`  | `uint32` | Number of rows                        |
 
 And finally a `uint32` `poolOffset`, the offset of the pool data, followed by 33 bytes that
 appear to be padding.
@@ -147,11 +157,14 @@ appear to be padding.
 ### Rows
 
 Row `n` of a table starts at `rowOffset + (numBytes * n)`, and each field within it at its own
-`start`. When `nullableBitfields` is non-zero, that many bytes follow the field data. A bit
-that is **set** means the corresponding field is null. The bits are used in `nullableIndex`
-order.
+`start`. When `nullableBitfields` is non-zero, that many bytes sit at
+`rowOffset + (numBytes * n) + numUsedBytes`. Note that `numUsedBytes` can end after the last
+field, so the bitfield doesn't necessarily follow the field data directly. A bit that is
+**set** means the corresponding field is null. The bits are used in `nullableIndex` order,
+least significant bit first.
 
-Each table's block of rows is padded so it ends on a 128 byte boundary.
+Each table's block of rows is padded so it ends on a 128 byte boundary. The padding starts
+right after the data of the last row, the last row doesn't take up the full `numBytes`.
 
 ### Pool
 
@@ -165,8 +178,9 @@ depends on `memoryVersion`:
 * If the low bit of the key is set, seek to `address` and read a `uint16` length, the data
   follows it.
 * Otherwise the length is the high byte of the key, and `address &= 0x7FFFFF`.
-* The entry data is XORed with an MT19937 keystream seeded with the **key**, consumed exactly
-  as described in [Obfuscation](#obfuscation).
+* When the `Client` flag is set, the entry data is XORed with an MT19937 keystream seeded with
+  the **key**, consumed exactly as described in [Obfuscation](#obfuscation). Without the flag
+  the entry is stored as is.
 
 **`1000`**, the key is a `uint64`:
 
@@ -178,37 +192,42 @@ The types that live in the pool are `String`, `Blob`, `ByteArray`, `UShortArray`
 `UIntArray`, `Vector2Array`, `Vector3Array` and `Vector4Array`. Everything else is stored
 inline in the row.
 
+A key with a length of `0` reads as null. FauFau writes empty values that way, without a pool
+entry: the key in the row is all zero bytes and, for a nullable column, the null bit is set.
+It also writes identical values only once and every key in the length prefixed form, with the
+low bit set.
+
 ### Types
 
-| Id | Type            | Size (mv 1000) | Size (mv 1002) | Notes                          |
-| -- | --------------- | -------------- | -------------- | ------------------------------ |
-| 0  | `Unknown`       | -              | -              |                                |
-| 1  | `Byte`          | 1              | 1              |                                |
-| 2  | `UShort`        | 2              | 2              |                                |
-| 3  | `UInt`          | 4              | 4              |                                |
-| 4  | `ULong`         | 8              | 8              |                                |
-| 5  | `SByte`         | 1              | 1              |                                |
-| 6  | `Short`         | 2              | 2              |                                |
-| 7  | `Int`           | 4              | 4              |                                |
-| 8  | `Long`          | 8              | 8              |                                |
-| 9  | `Float`         | 4              | 4              |                                |
-| 10 | `Double`        | 8              | 8              |                                |
-| 11 | `String`        | 8              | 4              | Pool reference                 |
-| 12 | `Vector2`       | 8              | 8              |                                |
-| 13 | `Vector3`       | 12             | 12             |                                |
-| 14 | `Vector4`       | 16             | 16             |                                |
-| 15 | `Matrix4x4`     | 64             | 64             |                                |
-| 16 | `Blob`          | 8              | 4              | Pool reference                 |
-| 17 | `Box3`          | 24             | 24             | Two `Vector3`, min and max     |
-| 18 | `Vector2Array`  | 8              | 4              | Pool reference                 |
-| 19 | `Vector3Array`  | 8              | 4              | Pool reference                 |
-| 20 | `Vector4Array`  | 8              | 4              | Pool reference                 |
-| 21 | `AsciiChar`     | 1              | 1              |                                |
-| 22 | `ByteArray`     | 8              | 4              | Pool reference, added by beta-1475 |
-| 23 | `UShortArray`   | 8              | 4              | Pool reference, added by beta-1475 |
-| 24 | `UIntArray`     | 8              | 4              | Pool reference, added by beta-1475 |
-| 25 | `HalfMatrix4x3` | 24             | 24             | Added by beta-1869             |
-| 26 | `Half`          | 2              | 2              | Added by beta-1869             |
+| Id  | Type            | Size (mv 1000) | Size (mv 1002) | Notes                              |
+| --- | --------------- | -------------- | -------------- | ---------------------------------- |
+| 0   | `Unknown`       | -              | -              |                                    |
+| 1   | `Byte`          | 1              | 1              |                                    |
+| 2   | `UShort`        | 2              | 2              |                                    |
+| 3   | `UInt`          | 4              | 4              |                                    |
+| 4   | `ULong`         | 8              | 8              |                                    |
+| 5   | `SByte`         | 1              | 1              |                                    |
+| 6   | `Short`         | 2              | 2              |                                    |
+| 7   | `Int`           | 4              | 4              |                                    |
+| 8   | `Long`          | 8              | 8              |                                    |
+| 9   | `Float`         | 4              | 4              |                                    |
+| 10  | `Double`        | 8              | 8              |                                    |
+| 11  | `String`        | 8              | 4              | Pool reference                     |
+| 12  | `Vector2`       | 8              | 8              |                                    |
+| 13  | `Vector3`       | 12             | 12             |                                    |
+| 14  | `Vector4`       | 16             | 16             |                                    |
+| 15  | `Matrix4x4`     | 64             | 64             |                                    |
+| 16  | `Blob`          | 8              | 4              | Pool reference                     |
+| 17  | `Box3`          | 24             | 24             | Two `Vector3`, min and max         |
+| 18  | `Vector2Array`  | 8              | 4              | Pool reference                     |
+| 19  | `Vector3Array`  | 8              | 4              | Pool reference                     |
+| 20  | `Vector4Array`  | 8              | 4              | Pool reference                     |
+| 21  | `AsciiChar`     | 1              | 1              |                                    |
+| 22  | `ByteArray`     | 8              | 4              | Pool reference, added by beta-1475 |
+| 23  | `UShortArray`   | 8              | 4              | Pool reference, added by beta-1475 |
+| 24  | `UIntArray`     | 8              | 4              | Pool reference, added by beta-1475 |
+| 25  | `HalfMatrix4x3` | 24             | 24             | Added by beta-1869                 |
+| 26  | `Half`          | 2              | 2              | Added by beta-1869                 |
 
 The type ids are **not** the same as the ones used by the older [[SDB]] format, which has a
 shorter list with `Char` and `Box3` at 17 and 18.
