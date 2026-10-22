@@ -157,7 +157,7 @@ Since these are both reliable channels, messages must be acknowledge as received
 If the Ack is not received by the client, it will resend the message. We need to check the `Resend Count`, if this is greater than 0 than we need to xor the data to get the correct values. and ofc its not a static value to xor against, we use the `Resend Count` to index a preset list of xor values.
 Below is the list of xor values to use.
 ```csharp
-byte[] xors = new byte[] { 0x00, 0xFF, 0xCC, 0xAA };
+byte[] xors = new byte[] { 0x00, 0xFF, 0xAA, 0xCC };
 ```
 eg if the `Resend Count` is 1 then we would XOR all the data after the  `Sequence Number` with 0xFF (``xors[Resend Count]``)
 
